@@ -86,7 +86,7 @@ Bảng~\ref{tab:main} tổng hợp kết quả của tất cả mô hình. PhoBE
 
 \input{tables/tab_stats}
 
-\paragraph{Ảnh hưởng của số epoch.} Ở cấu hình 4 epoch, cả 6 lần fine-tune encoder đều chọn epoch cuối, nên có thể nghi ngờ mô hình chưa hội tụ. Chúng tôi chạy lại PhoBERT và BamiBERT với 6 epoch, giữ nguyên mọi siêu tham số khác (Bảng~\ref{tab:epochs}). PhoBERT đạt dev tốt nhất ở epoch 2--5 rồi đi ngang, nên 4 epoch là đủ cho phần lớn lần chạy (seed 43 tốt nhất ở epoch 5 nhưng chỉ hơn epoch 4 rất ít). BamiBERT vẫn chọn epoch cuối nhưng F1 ViHSD gần như không đổi (65,5 so với 65,6) và độ lệch giữa các seed giảm mạnh ($\pm$1,9 xuống $\pm$0,4). Các kết luận chính không đổi: F5b và F9 vẫn ở mức khoảng 20\% trở xuống với cả hai mô hình (cao nhất 21,6\%), và khoảng cách giữa F1 ViHSD với độ chính xác trên bộ kiểm thử vẫn giữ nguyên. Riêng tỉ lệ lật nhãn F2 của PhoBERT giảm từ 77,1\% xuống 41,7\% và dao động mạnh giữa các seed, nên con số này cần được đọc như một xu hướng, không phải một giá trị ổn định. Qwen3-4B + QLoRA cũng chọn epoch cuối (2/2) nhưng không được chạy lại do giới hạn tài nguyên.
+\paragraph{Ảnh hưởng của số epoch.} Ở cấu hình 4 epoch, cả 6 lần fine-tune encoder đều chọn epoch cuối, nên có thể nghi ngờ mô hình chưa hội tụ. Chúng tôi chạy lại PhoBERT và BamiBERT với 6 epoch, giữ nguyên mọi siêu tham số khác (Bảng~\ref{tab:epochs}). PhoBERT đạt dev tốt nhất ở epoch 2--5 rồi đi ngang, nên 4 epoch là đủ cho phần lớn lần chạy (seed 43 tốt nhất ở epoch 5, hơn epoch 4 khoảng 0,8 điểm macro-F1 dev). BamiBERT vẫn chọn epoch cuối nhưng F1 ViHSD gần như không đổi (65,5 so với 65,6) và độ lệch giữa các seed giảm mạnh ($\pm$1,9 xuống $\pm$0,4). Các kết luận chính không đổi: F5b và F9 vẫn ở mức khoảng 20\% trở xuống với cả hai mô hình (cao nhất 21,6\%), và khoảng cách giữa F1 ViHSD với độ chính xác trên bộ kiểm thử vẫn giữ nguyên. Riêng tỉ lệ lật nhãn F2 của PhoBERT giảm từ 77,1\% xuống 41,7\% và dao động mạnh giữa các seed, nên con số này cần được đọc như một xu hướng, không phải một giá trị ổn định. Qwen3-4B + QLoRA cũng chọn epoch cuối (2/2) nhưng không được chạy lại do giới hạn tài nguyên.
 
 \input{tables/tab_epochs}
 
@@ -106,12 +106,13 @@ Khi chỉ HATE được tính là công kích, không mô hình nào xử lý t�
 
 \subsection{Ví dụ lỗi tiêu biểu}
 Bảng~\ref{tab:errors} liệt kê dự đoán của các mô hình trên một số câu tiêu biểu; hai dòng F2 và hai dòng F6 là các cặp phản thực.
+
 \begin{table}[ht]
 \centering
 \footnotesize
 \caption[Một số dự đoán tiêu biểu]{Một số dự đoán tiêu biểu (seed 42 với encoder). C = CLEAN, O = OFFENSIVE, H = HATE. KV: nhãn kỳ vọng theo ViHSD; Pho: PhoBERT; Bami: BamiBERT; T5: ViHateT5; QZS: Qwen3-4B \texttt{zs\_bare}; QL: Qwen3-4B + QLoRA}
 \label{tab:errors}
-\begin{tabular}{@{}p{5.2cm}lccccccc@{}}
+\begin{tabular}{@{}p{6.3cm}lccccccc@{}}
 \toprule
 \textbf{Câu} & \textbf{Nhóm} & \textbf{KV} & \textbf{TF-IDF} & \textbf{Pho} & \textbf{Bami} & \textbf{T5} & \textbf{QZS} & \textbf{QL} \\
 \midrule
@@ -126,4 +127,5 @@ tôi nghĩ bạn ngu & F6 & H & C & H & H & H & O & H \\
 \bottomrule
 \end{tabular}
 \end{table}
+
 Hai câu F5b cho thấy rõ kết luận của RQ4: mọi mô hình học từ ViHSD (kể cả Qwen sau QLoRA) gán CLEAN, trong khi Qwen3-4B chưa fine-tune gán OFFENSIVE, tức có nhận ra tính công kích. Danh sách đầy đủ các câu sai nằm trong \texttt{results/error\_examples.csv}. Các câu thuộc nhóm F9 không được trích trong báo cáo để tránh lan truyền nội dung miệt thị.

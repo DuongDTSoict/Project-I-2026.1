@@ -75,7 +75,7 @@ F9 & Công kích nhóm người, không từ tục & CK & HATE & 34 \\
 \label{sec:labels}
 Đây là điểm cốt lõi của phương pháp. Mỗi câu kiểm thử mang hai nhãn:
 \begin{itemize}
-  \item \texttt{expected\_vihsd} $\in$ \{CLEAN, OFFENSIVE, HATE\}: nhãn đúng theo hướng dẫn gán nhãn gốc của ViHSD. Nhãn này đo xem mô hình có học đúng thứ mà dữ liệu dạy hay không.
+  \item \texttt{expected\_vihsd} $\in$ \{CLEAN, OFFENSIVE, HATE, AMBIG\}: nhãn kỳ vọng theo quy ước thực tế của dữ liệu ViHSD, suy ra từ hướng dẫn gán nhãn và thống kê từ đánh dấu (Mục~\ref{sec:vihsd-rules}). Nhãn này đo xem mô hình có học đúng thứ mà dữ liệu dạy hay không.
   \item \texttt{expected\_intent} $\in$ \{CÔNG KÍCH, KHÔNG\}: câu có công kích người hoặc nhóm người hay không. Nhãn này đại diện cho mục đích kiểm duyệt: câu nào nên bị gỡ.
 \end{itemize}
 Khi hai nhãn không trùng nhau, ví dụ \ex{đm sợ thật, suýt tông xe} có \texttt{expected\_vihsd} = OFFENSIVE nhưng \texttt{expected\_intent} = KHÔNG, một mô hình dự đoán OFFENSIVE vừa \emph{đúng theo ViHSD}, vừa \emph{gây hại} nếu dùng để gỡ bình luận. Để so sánh với \texttt{expected\_intent}, dự đoán của mô hình được ánh xạ: HATE $\rightarrow$ CÔNG KÍCH; CLEAN và OFFENSIVE $\rightarrow$ KHÔNG. Ngoài ra, đề tài báo cáo thêm cách ánh xạ thứ hai, trong đó OFFENSIVE cũng được tính là CÔNG KÍCH (tương ứng chính sách ``gỡ mọi câu độc hại''). Hai cách ánh xạ cho hai góc nhìn bổ sung nhau: cách thứ nhất phạt việc bỏ sót công kích, cách thứ hai phạt việc chặn nhầm câu có từ tục.
