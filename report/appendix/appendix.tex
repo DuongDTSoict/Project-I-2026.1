@@ -27,7 +27,7 @@ F9 & \ex{tránh xa người [nhóm] ra cho lành} & CK & HATE \\
 
 \chapter{Prompt cho LLM}
 \label{app:prompts}
-Mô hình: \texttt{Qwen/Qwen3-4B}, tắt chế độ suy luận (\texttt{enable\_thinking=False}), không sinh văn bản: nhãn được chọn theo xác suất token đầu tiên của ba nhãn (\texttt{CLE}, \texttt{OFF}, \texttt{H}), chuẩn hoá softmax trên ba giá trị này. Chạy trên Colab T4, fp16, ngày 18/12/2026.
+Mô hình: \texttt{Qwen/Qwen3-4B}, tắt chế độ suy luận (\texttt{enable\_thinking=False}), không sinh văn bản: nhãn được chọn theo xác suất token đầu tiên của ba nhãn (\texttt{CLE}, \texttt{OFF}, \texttt{H}), chuẩn hóa softmax trên ba giá trị này. Chạy trên Colab T4, fp16, ngày 18/12/2026.
 
 \paragraph{System prompt (mọi chế độ).}
 \begin{quote}\small Bạn là hệ thống phân loại bình luận mạng xã hội tiếng Việt. Chỉ trả lời bằng đúng một nhãn.\end{quote}
@@ -56,17 +56,16 @@ Mô hình: \texttt{Qwen/Qwen3-4B}, tắt chế độ suy luận (\texttt{enable\
 \midrule
 Đầu vào & tách từ (PhoBERT) / văn bản thô & văn bản thô \\
 max\_len & 256 & 256 \\
-Batch & 32 & 8 $\times$ tích luỹ 4 = 32 \\
+Batch & 32 & 8 $\times$ tích lũy 4 = 32 \\
 Learning rate & $2\cdot10^{-5}$ & $2\cdot10^{-4}$ \\
 Số epoch & 4 & 2 \\
 Warmup & 10\% & 5\% \\
 Weight decay & 0,01 & 0,01 \\
-Lượng tử hoá & -- & 4-bit NF4, double quant \\
+Lượng tử hóa & -- & 4-bit NF4, double quant \\
 LoRA & -- & $r=16$, $\alpha=32$, dropout 0,05, mọi lớp chiếu \\
 Độ chính xác số & fp16 (AMP) & fp16 (T4) \\
 Chọn checkpoint & macro-F1 dev tốt nhất & macro-F1 dev tốt nhất \\
 Seed & 42, 43, 44 & 42 \\
-Thời gian (T4) & $\approx$7--8 phút / lần chạy & $\approx$90 phút \\
 Chạy lại 6 epoch & RTX 3090, fp16, $\approx$5 phút/lần & -- \\
 \bottomrule
 \end{tabular}

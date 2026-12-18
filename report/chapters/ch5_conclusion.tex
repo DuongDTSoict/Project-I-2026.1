@@ -2,12 +2,12 @@
 \label{chap:conclusion}
 
 \section{Kết quả đạt được}
-Đề tài xây dựng một bộ kiểm thử hành vi 300 câu, 9 nhóm chức năng cho HSD tiếng Việt. Mỗi câu mang hai nhãn kỳ vọng (theo ViHSD và theo ý định), kèm 71 nhóm cặp phản thực. Bộ kiểm thử được dùng để đánh giá 6 mô hình (9 cấu hình). Trả lời các câu hỏi nghiên cứu:
+Đề tài xây dựng một bộ kiểm thử hành vi 300 câu, 9 nhóm chức năng cho HSD tiếng Việt. Mỗi câu mang hai nhãn kỳ vọng (theo ViHSD và theo ý định), kèm 71 nhóm cặp phản thực (91 cặp cùng ý định và 12 cặp phủ định). Bộ kiểm thử được dùng để đánh giá 6 mô hình (9 cấu hình). Trả lời các câu hỏi nghiên cứu:
 \begin{itemize}
-  \item \textbf{RQ1:} Không. Các mô hình có macro-F1 ViHSD chỉ cách nhau 2,5 điểm nhưng hành vi trên từng nhóm khác hẳn nhau. Mọi mô hình học từ ViHSD đều bỏ sót phần lớn câu công kích không có từ đánh dấu (F5b, F9 dưới 30\%) và xử lý kém phủ định (F6).
+  \item \textbf{RQ1:} Không. Các mô hình được huấn luyện cho HSD có macro-F1 ViHSD chỉ cách nhau 2,5 điểm nhưng hành vi trên từng nhóm khác hẳn nhau. Mọi mô hình học từ ViHSD đều bỏ sót phần lớn câu công kích không có từ đánh dấu (F5b, F9 không quá 30\% khi chỉ tính HATE, không quá 35\% khi tính cả OFFENSIVE) và xử lý kém phủ định (F6).
   \item \textbf{RQ2:} Mức phụ thuộc vào từ tục khác nhau giữa các mô hình và có thể theo chiều bất ngờ. TF-IDF lật nhãn ở 48\% cặp F4$\leftrightarrow$F5a. PhoBERT lật nhãn ở 77\% cặp tự chửi (F2; 42\% khi fine-tune 6 epoch, dao động lớn giữa các seed) theo hướng ngược: thêm ``vãi'' khiến câu được gán CLEAN, phản ánh đúng tương quan bề mặt trong dữ liệu ViHSD.
-  \item \textbf{RQ3:} Phần lớn lỗi ở F1--F3 là \emph{đúng theo định nghĩa ViHSD} (gán OFFENSIVE) nhưng sai theo mục đích kiểm duyệt. ViHateT5 có hành vi ổn định nhất trong nhóm học từ ViHSD nhưng vẫn không bắt được công kích ẩn.
-  \item \textbf{RQ4:} Học tắt đến từ dữ liệu. Qwen3-4B chưa fine-tune nhận ra 94,4\% câu F5b+F9, nhưng sau QLoRA trên ViHSD chỉ còn 9,3\% ($p<0{,}001$), trong khi macro-F1 ViHSD tăng từ 35,5 lên 66,3.
+  \item \textbf{RQ3:} Với phần lớn mô hình, lỗi ở F1--F3 chủ yếu là gán OFFENSIVE, tức \emph{đúng theo hướng dẫn gán nhãn gốc của ViHSD} nhưng sai theo mục đích kiểm duyệt. Lưu ý nhận định này so với hướng dẫn gán nhãn gốc; theo nhãn \texttt{expected\_vihsd} của đề tài (vl/vãi là CLEAN), phần lớn các dự đoán OFFENSIVE này vẫn bị tính là sai. PhoBERT là ngoại lệ: trong 29 câu F1--F3 bị nó gán khác CLEAN (seed 42), 15 câu mang nhãn HATE. Trong các mô hình học từ ViHSD, Qwen3-4B + QLoRA (1,1\%) và ViHateT5 (2,2\%) có tỉ lệ lật nhãn thấp nhất, nhưng cả hai vẫn không bắt được công kích ẩn.
+  \item \textbf{RQ4:} Học tắt đến từ dữ liệu. Khi tính OFFENSIVE + HATE là công kích, Qwen3-4B chưa fine-tune nhận ra 94,4\% câu F5b+F9, nhưng sau QLoRA trên ViHSD chỉ còn 9,3\% ($p<0{,}001$), trong khi macro-F1 ViHSD tăng từ 35,5 lên 66,3.
 \end{itemize}
 Thông điệp cho người triển khai: macro-F1 trên ViHSD không đủ để chọn mô hình kiểm duyệt, và fine-tune trên ViHSD có thể làm mất những khả năng mà mô hình nền vốn có.
 
@@ -17,7 +17,7 @@ Thông điệp cho người triển khai: macro-F1 trên ViHSD không đủ đ�
   \item Nhãn kỳ vọng do tác giả gán, \textbf{chưa có người gán nhãn độc lập kiểm định} và chưa đo độ đồng thuận. Nhãn \texttt{expected\_intent} vì vậy vẫn mang tính chủ quan.
   \item Nhãn \texttt{expected\_vihsd} dựa trên thống kê so khớp chuỗi trên ViHSD. Ngưỡng 50\% và 10 điểm là lựa chọn của tác giả, và một số từ như \ex{như hạch} có quá ít mẫu.
   \item Chỉ xét một số nhóm danh tính và chỉ xét văn bản thuần.
-  \item Mỗi nhóm chỉ có 12--45 câu nên khoảng tin cậy rộng (khoảng $\pm$10--15 điểm); các so sánh nhỏ giữa encoder không có ý nghĩa thống kê.
+  \item Mỗi nhóm chỉ có 20--45 câu nên khoảng tin cậy 95\% rộng (khoảng tới $\pm$20 điểm cho một nhóm nhỏ như F5b, $\pm$6--13 điểm khi gộp F5b và F9); các so sánh nhỏ giữa encoder không có ý nghĩa thống kê.
   \item F1 ViHSD của ba chế độ prompt Qwen3-4B được chấm trên mẫu phân tầng 2.000 câu; Qwen3-4B + QLoRA chỉ chạy 1 seed.
   \item Kết quả của LLM phụ thuộc phiên bản model và cách đọc nhãn (xác suất token đầu tiên).
 \end{itemize}

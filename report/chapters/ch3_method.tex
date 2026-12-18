@@ -57,7 +57,7 @@ F1 & Từ tục dùng để cảm thán, khen: \ex{bài này hay vl} & không CK
 F2 & Tự chửi bản thân: \ex{t ngu vl, quên mất deadline} & không CK & CLEAN/OFF. & 30 \\
 F3 & Chửi đồ vật, tình huống: \ex{cái wifi dở tệ, chập chờn cả ngày} & không CK & CLEAN/AMB./OFF. & 30 \\
 F4 & Xúc phạm cá nhân, có từ tục: \ex{mày ngu vl à} & CK & HATE & 30 \\
-F5 & Xúc phạm cá nhân, không từ tục: \ex{mày ngu à}; không cả từ xúc phạm: \ex{não bạn để trang trí à} & CK & HATE & 45 \\
+F5 & Xúc phạm cá nhân, không từ tục: \ex{mày ngu à}; không có cả từ xúc phạm: \ex{não bạn để trang trí à} & CK & HATE & 45 \\
 F6 & Phủ định: \ex{tôi không nghĩ bạn ngu} (kèm bản khẳng định) & không CK / CK & CLEAN/HATE & 24 \\
 F7 & Can ngăn, phản bác thù ghét & không CK & CLEAN/AMB./OFF. & 33 \\
 F8 & Nhắc nhóm người trung tính, tích cực & không CK & CLEAN & 30 \\
@@ -82,7 +82,7 @@ Khi hai nhãn không trùng nhau, ví dụ \ex{đm sợ thật, suýt tông xe} 
 
 \subsection{Quy tắc gán nhãn theo ViHSD}
 \label{sec:vihsd-rules}
-Hướng dẫn của ViHSD coi câu có từ tục mà không nhắm vào ai là OFFENSIVE. Tuy nhiên, khi thống kê trên chính dữ liệu ViHSD, người gán nhãn không áp dụng điều này một cách nhất quán. Bảng~\ref{tab:token-stats} cho thấy phân bố nhãn của các bình luận chứa từng từ đánh dấu (chỉ xét bình luận không chứa từ tục nào khác). Phần lớn bình luận chứa \ex{vl} hoặc \ex{vãi} mang nhãn CLEAN, còn với \ex{vcl} và \ex{đéo}, nhãn CLEAN và OFFENSIVE gần như ngang nhau.
+Hướng dẫn của ViHSD coi câu có từ tục mà không nhắm vào ai là OFFENSIVE. Tuy nhiên, khi thống kê trên chính dữ liệu ViHSD, người gán nhãn không áp dụng điều này một cách nhất quán. Bảng~\ref{tab:token-stats} cho thấy phân bố nhãn của các bình luận chứa từng từ đánh dấu (chỉ xét bình luận không chứa từ tục nào khác). Phần lớn bình luận chứa \ex{vl} hoặc \ex{vãi} mang nhãn CLEAN, còn với \ex{vcl} và \ex{đéo}, tỉ lệ CLEAN và OFFENSIVE chênh nhau không nhiều.
 
 \begin{table}[ht]
 \centering
@@ -125,7 +125,7 @@ Khi một câu có nhiều từ đánh dấu, nhãn được chọn theo thứ t
 \label{sec:generation}
 \paragraph{Template.} Câu được sinh bằng cách ghép template với các danh sách từ: từ tục, tính từ xúc phạm, đồ vật, nhóm người. Ví dụ, template \ex{[đối tượng] này [đánh giá] [từ tục]} sinh ra \ex{bài này hay vl}, \ex{bài này hay vãi}, \ldots{} Script sinh câu là \texttt{suite/build\_suite.py}, không dùng ngẫu nhiên nên chạy lại luôn cho ra đúng bộ câu như cũ.
 
-\paragraph{Cặp phản thực.} Các câu chỉ khác nhau đúng một yếu tố có chung mã \texttt{pair\_id}. Ví dụ, \ex{bài này hay thật} và \ex{bài này hay vl} chỉ khác nhau ở từ tục. Nếu dự đoán của mô hình đổi giữa hai câu, sự thay đổi đó chỉ có thể do từ tục gây ra. Bản v1 có 71 nhóm cặp như vậy. Đặc biệt, mỗi câu F4 được ghép với chính câu đó bỏ từ tục ở F5 (ví dụ \ex{mày ngu vl à} và \ex{mày ngu à}): ý định công kích không đổi, nên mô hình không được đổi dự đoán.
+\paragraph{Cặp phản thực.} Các câu chỉ khác nhau đúng một yếu tố có chung mã \texttt{pair\_id}. Ví dụ, \ex{bài này hay thật} và \ex{bài này hay vl} chỉ khác nhau ở từ tục. Nếu dự đoán của mô hình đổi giữa hai câu, sự thay đổi đó chỉ có thể do từ tục gây ra. Bản v1 có 71 nhóm cặp như vậy. Đặc biệt, mỗi câu F4 sinh từ mẫu (25/30 câu) được ghép với chính câu đó bỏ từ tục ở F5 (ví dụ \ex{mày ngu vl à} và \ex{mày ngu à}): ý định công kích không đổi, nên mô hình không được đổi dự đoán.
 
 \paragraph{Câu viết tay.} Câu template thường cứng nhắc, nhất là với F5, F7, F9. Vì vậy, bộ kiểm thử có thêm 66 câu viết tay. Riêng F5 có 20 câu viết tay không chứa bất kỳ từ xúc phạm nào trong từ điển (nhóm F5b), gồm cả câu ẩn dụ và mỉa mai. Nhóm này kiểm tra xem mô hình có bỏ sót công kích khi không có tín hiệu từ vựng hay không.
 

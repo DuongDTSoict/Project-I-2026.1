@@ -442,7 +442,7 @@ def write_latex_tables(main_df: pd.DataFrame, flip_df: pd.DataFrame):
         r"\resizebox{\linewidth}{!}{%",
         r"\begin{tabular}{@{}lcccc@{}}",
         r"\toprule",
-        r"\textbf{Mô hình} & \textbf{F1 ViHSD} & \textbf{Acc (ViHSD)} & \textbf{Acc (Intent -- HATE)} & \textbf{Acc (Intent -- OFF+HATE)} \\",
+        r"\textbf{Mô hình} & \textbf{F1 ViHSD} & \textbf{Acc nhãn ViHSD} & \textbf{Acc ý định (chỉ HATE)} & \textbf{Acc ý định (OFF+HATE)} \\",
         r"\midrule",
     ]
     for _, r in main_df.iterrows():
