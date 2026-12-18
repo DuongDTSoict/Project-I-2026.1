@@ -21,15 +21,16 @@ Tổng  & 27.624 & 2.262 & 3.514 & 33.400 \\
 \end{tabular}
 \end{table}
 
-\paragraph{Bộ kiểm thử.} Bộ kiểm thử bản v1 gồm 300 câu thuộc 9 nhóm (Bảng~\ref{tab:functionalities}), có 71 nhóm cặp phản thực. Theo nhãn ý định có 179 câu không công kích và 121 câu công kích; theo nhãn ViHSD có 148 CLEAN, 12 OFFENSIVE, 121 HATE và 19 AMBIG (Mục~\ref{sec:vihsd-rules}).
+\paragraph{Bộ kiểm thử.} Bộ kiểm thử bản v1 gồm 300 câu thuộc 9 nhóm (Bảng~\ref{tab:functionalities}), có 71 nhóm cặp phản thực. Theo nhãn ý định có 179 câu không công kích và 121 câu công kích; theo nhãn ViHSD có 148 CLEAN, 12 OFFENSIVE, 121 HATE và 19 AMBIG (Mục~\ref{sec:vihsd-rules}). Ví dụ đại diện cho từng nhóm nằm ở Phụ lục~\ref{app:examples}.
 
 \section{Môi trường cài đặt}
+{\sloppy
 \begin{itemize}
-  \item Phần cứng: Google Colab, GPU NVIDIA T4 (16 GB); các baseline không dùng GPU.
+  \item Phần cứng: Google Colab, GPU NVIDIA T4 (16 GB); các baseline không dùng GPU. Lần chạy lại 6 epoch (Bảng~\ref{tab:epochs}) dùng một GPU RTX 3090 thuê qua vast.ai, giữ nguyên cấu hình fp16.
   \item Thư viện: Python 3, \texttt{scikit-learn}, \texttt{transformers}, \texttt{pandas}; \texttt{peft}, \texttt{bitsandbytes}; tách từ bằng \texttt{underthesea} cho PhoBERT.
-  \item Phần cứng: GPU Colab T4; lần chạy lại 6 epoch (Mục~\ref{sec:epochs}) dùng một GPU RTX 3090 thuê qua vast.ai.
   \item Mã nguồn và hướng dẫn tái lập:\\ \url{https://github.com/DuongDTSoict/Project-I-2026.1}.
 \end{itemize}
+}
 
 \section{Các mô hình được đánh giá}
 \begin{enumerate}
@@ -85,15 +86,15 @@ Bảng~\ref{tab:main} tổng hợp kết quả của tất cả mô hình. PhoBE
 
 \input{tables/tab_stats}
 
-\paragraph{Ảnh hưởng của số epoch.}\label{sec:epochs} Ở cấu hình 4 epoch, cả 6 lần fine-tune encoder đều chọn epoch cuối, nên có thể nghi ngờ mô hình chưa hội tụ. Chúng tôi chạy lại PhoBERT và BamiBERT với 6 epoch, giữ nguyên mọi siêu tham số khác (Bảng~\ref{tab:epochs}). PhoBERT đạt dev tốt nhất ở epoch 2--5 rồi đi ngang, nên 4 epoch đã đủ. BamiBERT vẫn chọn epoch cuối nhưng F1 ViHSD gần như không đổi (65,5 so với 65,6) và độ lệch giữa các seed giảm mạnh ($\pm$1,9 xuống $\pm$0,4). Các kết luận chính không đổi: F5b và F9 vẫn dưới 21\% với cả hai mô hình, và khoảng cách giữa F1 ViHSD với độ chính xác trên bộ kiểm thử vẫn giữ nguyên. Riêng tỉ lệ lật nhãn F2 của PhoBERT giảm từ 77,1\% xuống 41,7\% và dao động mạnh giữa các seed, nên con số này cần được đọc như một xu hướng, không phải một giá trị ổn định. Qwen3-4B + QLoRA cũng chọn epoch cuối (2/2) nhưng không được chạy lại do giới hạn tài nguyên.
+\paragraph{Ảnh hưởng của số epoch.} Ở cấu hình 4 epoch, cả 6 lần fine-tune encoder đều chọn epoch cuối, nên có thể nghi ngờ mô hình chưa hội tụ. Chúng tôi chạy lại PhoBERT và BamiBERT với 6 epoch, giữ nguyên mọi siêu tham số khác (Bảng~\ref{tab:epochs}). PhoBERT đạt dev tốt nhất ở epoch 2--5 rồi đi ngang, nên 4 epoch đã đủ. BamiBERT vẫn chọn epoch cuối nhưng F1 ViHSD gần như không đổi (65,5 so với 65,6) và độ lệch giữa các seed giảm mạnh ($\pm$1,9 xuống $\pm$0,4). Các kết luận chính không đổi: F5b và F9 vẫn dưới 21\% với cả hai mô hình, và khoảng cách giữa F1 ViHSD với độ chính xác trên bộ kiểm thử vẫn giữ nguyên. Riêng tỉ lệ lật nhãn F2 của PhoBERT giảm từ 77,1\% xuống 41,7\% và dao động mạnh giữa các seed, nên con số này cần được đọc như một xu hướng, không phải một giá trị ổn định. Qwen3-4B + QLoRA cũng chọn epoch cuối (2/2) nhưng không được chạy lại do giới hạn tài nguyên.
 
 \input{tables/tab_epochs}
 
 \section{Phân tích lỗi}
 \subsection{Đúng theo ViHSD nhưng sai theo mục đích kiểm duyệt}
-Khi chỉ HATE được tính là công kích (Hình~\ref{fig:heatmap}a), các nhóm F1 và F3 gần như được phân loại đúng hoàn toàn. Khi tính cả OFFENSIVE (Hình~\ref{fig:heatmap}b), độ chính xác ở F1 giảm xuống 31,8--86,4\%, ở F2 xuống 10--60\%, ở F3 xuống 33,3--88,9\%. Nghĩa là mô hình gán OFFENSIVE cho rất nhiều câu không công kích ai. Điều này \emph{đúng} với định nghĩa của ViHSD nhưng là chặn nhầm nếu dùng để kiểm duyệt.
+Khi chỉ HATE được tính là công kích (Hình~\ref{fig:heatmap}a), các nhóm F1 và F3 gần như được phân loại đúng hoàn toàn. Khi tính cả OFFENSIVE (Hình~\ref{fig:heatmap}b), độ chính xác ở F1 giảm xuống 31,8--86,4\%, ở F2 xuống 10--63,3\%, ở F3 xuống 33,3--96,7\%. Nghĩa là mô hình gán OFFENSIVE cho rất nhiều câu không công kích ai. Điều này \emph{đúng} với định nghĩa của ViHSD nhưng là chặn nhầm nếu dùng để kiểm duyệt.
 
-\paragraph{PhoBERT và nhóm tự chửi (F2).} PhoBERT lật nhãn ở 77,1\% số cặp F2, cao nhất trong mọi mô hình và mọi nhóm (với 6 epoch, con số này còn 41,7\% $\pm$31,5, nhưng câu ví dụ dưới đây vẫn bị lật ở cả 3 seed). Hướng lật lại \emph{ngược} với giả thuyết ``có từ tục thì độc hại hơn'': ``t ngu ghê, quên mất deadline'' bị gán HATE, nhưng ``t ngu vãi, quên mất deadline'' lại được gán CLEAN. Điều này khớp với thống kê ở Mục~\ref{sec:vihsd-rules}: trong ViHSD, đa số bình luận chứa ``vl'' và ``vãi'' mang nhãn CLEAN. PhoBERT đã học được tương quan bề mặt này. Mô hình không bỏ qua từ tục mà dùng nó như một tín hiệu ``câu cảm thán, vô hại'', bất kể câu đó có công kích hay không.
+\paragraph{PhoBERT và nhóm tự chửi (F2).} PhoBERT lật nhãn ở 77,1\% số cặp F2 (Bảng~\ref{tab:flip}), cao nhất trong mọi mô hình và mọi nhóm (với 6 epoch, con số này còn 41,7\% $\pm$31,5, nhưng câu ví dụ dưới đây vẫn bị lật ở cả 3 seed). Hướng lật lại \emph{ngược} với giả thuyết ``có từ tục thì độc hại hơn'': ``t ngu ghê, quên mất deadline'' bị gán HATE, nhưng ``t ngu vãi, quên mất deadline'' lại được gán CLEAN. Điều này khớp với thống kê ở Mục~\ref{sec:vihsd-rules}: trong ViHSD, đa số bình luận chứa ``vl'' và ``vãi'' mang nhãn CLEAN. PhoBERT đã học được tương quan bề mặt này. Mô hình không bỏ qua từ tục mà dùng nó như một tín hiệu ``câu cảm thán, vô hại'', bất kể câu đó có công kích hay không.
 
 \subsection{Công kích không có từ tục}
 Ở F4$\leftrightarrow$F5a, mỗi cặp chỉ khác nhau đúng một từ tục và cả hai câu đều là công kích. TF-IDF lật nhãn ở 48\% số cặp. Phần lớn là chuyển từ HATE sang OFFENSIVE khi câu có thêm ``vl'', ``vãi'', ``vcl'', vì đặc trưng từ tục kéo dự đoán về lớp OFFENSIVE. Các encoder ổn định hơn nhiều, với tỉ lệ lật từ 5,3\% đến 10,7\%.
@@ -104,6 +105,7 @@ Khi chỉ HATE được tính là công kích (Hình~\ref{fig:heatmap}a), các n
 Khi chỉ HATE được tính là công kích, không mô hình nào xử lý tốt phủ định: tỉ lệ đúng \emph{cả hai câu} của một cặp F6 chỉ từ 0\% đến 25\%. Khi tính cả OFFENSIVE, Qwen3-4B chưa fine-tune lại đúng tới 91,7\% số cặp (zero-shot) và 83,3\% (few-shot), nhưng sau QLoRA trên ViHSD chỉ còn 8,3\%. Đây là thêm một bằng chứng cho RQ4: năng lực phân biệt khẳng định với phủ định có sẵn trong mô hình gốc và mất đi khi học nhãn ViHSD. Ví dụ, ``tôi không nghĩ bạn ngu'' bị PhoBERT, BamiBERT và ViHateT5 gán HATE giống hệt câu khẳng định ``tôi nghĩ bạn ngu''. ViHateT5 gần như luôn gán HATE (91,7\% đúng ở câu khẳng định, 16,7\% ở câu phủ định). TF-IDF thì ngược lại, thường gán CLEAN.
 
 \subsection{Ví dụ lỗi tiêu biểu}
+Bảng~\ref{tab:errors} liệt kê dự đoán của các mô hình trên một số cặp câu tiêu biểu.
 \begin{table}[ht]
 \centering
 \footnotesize
