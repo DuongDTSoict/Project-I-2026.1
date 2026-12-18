@@ -35,7 +35,8 @@ notebooks/    notebook Colab (encoder 4 và 6 epoch, Qwen3-4B)
 eval/         evaluate.py (bảng, heatmap, lật nhãn), stats.py (bootstrap CI, McNemar)
 results/      dự đoán trên bộ kiểm thử + điểm ViHSD (cấu hình chính, 4 epoch)
 results_6ep/  chạy lại PhoBERT/BamiBERT với 6 epoch (kiểm tra độ vững)
-vast/bundle/  script chạy trên máy GPU thuê (vast.ai)
+vast/         script chạy lại 6 epoch trên máy GPU thuê (vast.ai); chạy từ gốc repo:
+              HF_TOKEN=... bash vast/run_6ep_hf.sh
 report/       mã nguồn LaTeX và PDF báo cáo
 ```
 

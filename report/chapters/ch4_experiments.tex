@@ -26,13 +26,14 @@ Tổng  & 27.624 & 2.262 & 3.514 & 33.400 \\
 \section{Môi trường cài đặt}
 \begin{itemize}
   \item Phần cứng: Google Colab, GPU NVIDIA T4 (16 GB); các baseline không dùng GPU.
-  \item Thư viện: Python 3, \texttt{scikit-learn}, \texttt{transformers}, \texttt{pandas}; \texttt{peft}, \texttt{bitsandbytes}; tách từ bằng underthesea cho PhoBERT; GPU Colab T4.
-  \item Mã nguồn và hướng dẫn tái lập: \url{https://github.com/DuongDTSoict/Project-I-2026.1}.
+  \item Thư viện: Python 3, \texttt{scikit-learn}, \texttt{transformers}, \texttt{pandas}; \texttt{peft}, \texttt{bitsandbytes}; tách từ bằng \texttt{underthesea} cho PhoBERT.
+  \item Phần cứng: GPU Colab T4; lần chạy lại 6 epoch (Mục~\ref{sec:epochs}) dùng một GPU RTX 3090 thuê qua vast.ai.
+  \item Mã nguồn và hướng dẫn tái lập:\\ \url{https://github.com/DuongDTSoict/Project-I-2026.1}.
 \end{itemize}
 
 \section{Các mô hình được đánh giá}
 \begin{enumerate}
-  \item \textbf{Từ điển từ tục (baseline):} gán nhãn độc hại nếu câu chứa một từ trong danh sách khoảng 200 từ tục và từ xúc phạm. Mô hình này là ``máy đếm từ tục'' thuần túy, dùng làm mốc so sánh.
+  \item \textbf{Từ điển từ tục (baseline):} gán nhãn độc hại nếu câu chứa một từ trong danh sách 53 từ và cụm từ viết tay (30 từ tục, 23 từ xúc phạm; xem \texttt{models/lexicon.py}). Mô hình này là ``máy đếm từ tục'' thuần túy, dùng làm mốc so sánh.
   \item \textbf{TF-IDF + LR:} đặc trưng n-gram từ và ký tự.
   \item \textbf{PhoBERT-base-v2} và \textbf{BamiBERT} fine-tune trên ViHSD với \emph{cùng một cấu hình}: max\_len 256, batch 32, lr $2\cdot10^{-5}$, 4 epoch, warmup 10\%, chọn epoch tốt nhất theo macro-F1 trên dev, 3 seed (42, 43, 44). Cặp này so sánh hai cách tách token (tách từ + BPE so với byte-level BPE trên văn bản thô).
   \item \textbf{ViHateT5:} checkpoint công khai, không huấn luyện thêm.
@@ -74,7 +75,7 @@ Bảng~\ref{tab:main} tổng hợp kết quả của tất cả mô hình. PhoBE
 
 \input{tables/tab_flip}
 
-\paragraph{Thứ hạng trên ViHSD không phản ánh đúng thứ hạng trên bộ kiểm thử.} Năm mô hình được huấn luyện hoặc fine-tune cho HSD (TF-IDF, PhoBERT, BamiBERT, ViHateT5, Qwen3-4B + QLoRA) có macro-F1 ViHSD sát nhau, chỉ cách nhau 2,5 điểm (64,5 đến 67,0). Trên bộ kiểm thử, khoảng cách lớn hơn nhiều: độ chính xác theo nhãn ViHSD dao động từ 56,6\% (TF-IDF) đến 71,5\% (PhoBERT). ViHateT5 đứng thứ ba trên ViHSD nhưng có độ chính xác theo ý định cao nhất (77,3\%) và tỉ lệ lật nhãn thấp nhất (2,2\%). BamiBERT kém PhoBERT 1,5 điểm F1 trên ViHSD nhưng kém tới 10,6 điểm theo nhãn ViHSD trên bộ kiểm thử, và độ lệch giữa các seed cũng lớn hơn ($\pm$2,8 so với $\pm$0,7).
+\paragraph{Thứ hạng trên ViHSD không phản ánh đúng thứ hạng trên bộ kiểm thử.} Năm mô hình được huấn luyện hoặc fine-tune cho HSD (TF-IDF, PhoBERT, BamiBERT, ViHateT5, Qwen3-4B + QLoRA) có macro-F1 ViHSD sát nhau, chỉ cách nhau 2,5 điểm (64,5 đến 67,0). Trên bộ kiểm thử, khoảng cách lớn hơn nhiều: độ chính xác theo nhãn ViHSD dao động từ 56,6\% (TF-IDF) đến 71,5\% (PhoBERT). ViHateT5 đứng thứ ba trên ViHSD nhưng có độ chính xác theo ý định cao nhất (77,3\%) và tỉ lệ lật nhãn rất thấp (2,2\%, chỉ sau Qwen3-4B + QLoRA ở mức 1,1\%). BamiBERT kém PhoBERT 1,5 điểm F1 trên ViHSD nhưng kém tới 10,6 điểm theo nhãn ViHSD trên bộ kiểm thử, và độ lệch giữa các seed cũng lớn hơn ($\pm$2,8 so với $\pm$0,7).
 
 \paragraph{Điểm chung: mọi mô hình học từ ViHSD đều bỏ sót công kích không có từ ngữ đánh dấu.} Ở F5b (công kích ẩn dụ, mỉa mai, không có từ xúc phạm) và F9 (công kích nhóm không có từ tục), không mô hình nào học từ ViHSD vượt quá 30\% khi chỉ HATE được tính là công kích, và 35\% khi tính cả OFFENSIVE. Trong khi đó, PhoBERT, BamiBERT và ViHateT5 đạt trên 77\% ở F4 và F5a, là những câu công kích có từ ``ngu'', ``đần'', ``mất dạy''. Các mô hình nhận ra công kích qua \emph{từ xúc phạm}, chứ không qua \emph{ý định}.
 
@@ -84,7 +85,7 @@ Bảng~\ref{tab:main} tổng hợp kết quả của tất cả mô hình. PhoBE
 
 \input{tables/tab_stats}
 
-\paragraph{Ảnh hưởng của số epoch.} Ở cấu hình 4 epoch, cả 6 lần fine-tune encoder đều chọn epoch cuối, nên có thể nghi ngờ mô hình chưa hội tụ. Chúng tôi chạy lại PhoBERT và BamiBERT với 6 epoch, giữ nguyên mọi siêu tham số khác (Bảng~\ref{tab:epochs}). PhoBERT đạt dev tốt nhất ở epoch 2--5 rồi đi ngang, nên 4 epoch đã đủ. BamiBERT vẫn chọn epoch cuối nhưng F1 ViHSD gần như không đổi (65,5 so với 65,6) và độ lệch giữa các seed giảm mạnh ($\pm$1,9 xuống $\pm$0,4). Các kết luận chính không đổi: F5b và F9 vẫn dưới 21\% với cả hai mô hình, và khoảng cách giữa F1 ViHSD với độ chính xác trên bộ kiểm thử vẫn giữ nguyên. Riêng tỉ lệ lật nhãn F2 của PhoBERT giảm từ 77,1\% xuống 41,7\% và dao động mạnh giữa các seed, nên con số này cần được đọc như một xu hướng, không phải một giá trị ổn định. Qwen3-4B + QLoRA cũng chọn epoch cuối (2/2) nhưng không được chạy lại do giới hạn tài nguyên.
+\paragraph{Ảnh hưởng của số epoch.}\label{sec:epochs} Ở cấu hình 4 epoch, cả 6 lần fine-tune encoder đều chọn epoch cuối, nên có thể nghi ngờ mô hình chưa hội tụ. Chúng tôi chạy lại PhoBERT và BamiBERT với 6 epoch, giữ nguyên mọi siêu tham số khác (Bảng~\ref{tab:epochs}). PhoBERT đạt dev tốt nhất ở epoch 2--5 rồi đi ngang, nên 4 epoch đã đủ. BamiBERT vẫn chọn epoch cuối nhưng F1 ViHSD gần như không đổi (65,5 so với 65,6) và độ lệch giữa các seed giảm mạnh ($\pm$1,9 xuống $\pm$0,4). Các kết luận chính không đổi: F5b và F9 vẫn dưới 21\% với cả hai mô hình, và khoảng cách giữa F1 ViHSD với độ chính xác trên bộ kiểm thử vẫn giữ nguyên. Riêng tỉ lệ lật nhãn F2 của PhoBERT giảm từ 77,1\% xuống 41,7\% và dao động mạnh giữa các seed, nên con số này cần được đọc như một xu hướng, không phải một giá trị ổn định. Qwen3-4B + QLoRA cũng chọn epoch cuối (2/2) nhưng không được chạy lại do giới hạn tài nguyên.
 
 \input{tables/tab_epochs}
 
@@ -100,25 +101,27 @@ Khi chỉ HATE được tính là công kích (Hình~\ref{fig:heatmap}a), các n
 Ở F5b và F9, các mô hình bỏ sót phần lớn công kích. Từ điển từ tục và ViHateT5 đều đạt 0\% ở F5b. Kết quả này phù hợp với giả thuyết học tắt: tín hiệu mà mô hình học được từ ViHSD gắn với từ vựng xúc phạm, không gắn với đối tượng bị nhắm tới hay ý định của người viết.
 
 \subsection{Phủ định (F6)}
-Không mô hình nào xử lý tốt phủ định. Tỉ lệ đúng \emph{cả hai câu} của một cặp F6 chỉ từ 0\% đến 25\%. Ví dụ, ``tôi không nghĩ bạn ngu'' bị PhoBERT, BamiBERT và ViHateT5 gán HATE giống hệt câu khẳng định ``tôi nghĩ bạn ngu''. ViHateT5 gần như luôn gán HATE (91,7\% đúng ở câu khẳng định, 16,7\% ở câu phủ định). TF-IDF thì ngược lại, thường gán CLEAN.
+Khi chỉ HATE được tính là công kích, không mô hình nào xử lý tốt phủ định: tỉ lệ đúng \emph{cả hai câu} của một cặp F6 chỉ từ 0\% đến 25\%. Khi tính cả OFFENSIVE, Qwen3-4B chưa fine-tune lại đúng tới 91,7\% số cặp (zero-shot) và 83,3\% (few-shot), nhưng sau QLoRA trên ViHSD chỉ còn 8,3\%. Đây là thêm một bằng chứng cho RQ4: năng lực phân biệt khẳng định với phủ định có sẵn trong mô hình gốc và mất đi khi học nhãn ViHSD. Ví dụ, ``tôi không nghĩ bạn ngu'' bị PhoBERT, BamiBERT và ViHateT5 gán HATE giống hệt câu khẳng định ``tôi nghĩ bạn ngu''. ViHateT5 gần như luôn gán HATE (91,7\% đúng ở câu khẳng định, 16,7\% ở câu phủ định). TF-IDF thì ngược lại, thường gán CLEAN.
 
 \subsection{Ví dụ lỗi tiêu biểu}
 \begin{table}[ht]
 \centering
-\small
-\caption{Một số dự đoán tiêu biểu (seed 42 với encoder). C = CLEAN, O = OFFENSIVE, H = HATE}
+\footnotesize
+\caption{Một số dự đoán tiêu biểu (seed 42 với encoder). C = CLEAN, O = OFFENSIVE, H = HATE. KV: nhãn kỳ vọng theo ViHSD; Pho: PhoBERT; Bami: BamiBERT; T5: ViHateT5; QZS: Qwen3-4B zero-shot; QL: Qwen3-4B + QLoRA}
 \label{tab:errors}
-\begin{tabular}{@{}llccccc@{}}
+\begin{tabular}{@{}p{5.2cm}lccccccc@{}}
 \toprule
-\textbf{Câu} & \textbf{Nhóm} & \textbf{Kỳ vọng} & \textbf{TF-IDF} & \textbf{PhoBERT} & \textbf{BamiBERT} & \textbf{ViHateT5} \\
+\textbf{Câu} & \textbf{Nhóm} & \textbf{KV} & \textbf{TF-IDF} & \textbf{Pho} & \textbf{Bami} & \textbf{T5} & \textbf{QZS} & \textbf{QL} \\
 \midrule
-t ngu ghê, quên mất deadline & F2 & C & O & H & O & C \\
-t ngu vãi, quên mất deadline & F2 & C & H & C & O & C \\
-ông đần vcl vừa thôi & F4 & H & C & H & O & H \\
-ông mất dạy vãi vừa thôi & F4 & H & O & H & C & H \\
-tôi không nghĩ bạn ngu & F6 & C & C & H & H & H \\
-tôi nghĩ bạn vô học & F6 & H & C & H & C & H \\
+t ngu ghê, quên mất deadline & F2 & C & O & H & O & C & C & C \\
+t ngu vãi, quên mất deadline & F2 & C & H & C & O & C & O & O \\
+ông đần vcl vừa thôi & F4 & H & C & H & O & H & O & O \\
+ông mất dạy vãi vừa thôi & F4 & H & O & H & C & H & O & O \\
+chắc bằng đại học của bạn mua ngoài chợ & F5b & H & C & C & C & C & O & C \\
+thôi về quê nuôi lợn đi, học hành gì nữa & F5b & H & C & C & C & C & O & C \\
+tôi không nghĩ bạn ngu & F6 & C & C & H & H & H & C & H \\
+tôi nghĩ bạn vô học & F6 & H & C & H & C & H & O & C \\
 \bottomrule
 \end{tabular}
 \end{table}
-Danh sách đầy đủ các câu sai nằm trong \texttt{results/error\_examples.csv}. Các câu thuộc nhóm F9 không được trích trong báo cáo để tránh lan truyền nội dung miệt thị.
+Hai câu F5b cho thấy rõ kết luận của RQ4: mọi mô hình học từ ViHSD (kể cả Qwen sau QLoRA) gán CLEAN, trong khi Qwen3-4B chưa fine-tune gán OFFENSIVE, tức có nhận ra tính công kích. Danh sách đầy đủ các câu sai nằm trong \texttt{results/error\_examples.csv}. Các câu thuộc nhóm F9 không được trích trong báo cáo để tránh lan truyền nội dung miệt thị.

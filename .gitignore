@@ -25,3 +25,9 @@ __pycache__/
 # Khác
 *.zip
 .env
+
+# Hình phụ do eval/evaluate.py sinh, báo cáo không dùng
+report/figures/heatmap_vihsd.*
+# Kết quả tạm trên máy thuê
+vast/results_6ep/
+vast/*.log

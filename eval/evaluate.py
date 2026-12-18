@@ -425,8 +425,8 @@ def fmt_pct(mean: float, std: float | None = None, n_seeds: int = 1) -> str:
     if pd.isna(mean):
         return "--"
     if n_seeds > 1 and std is not None and not pd.isna(std):
-        return f"{mean * 100:.1f} $\\pm$ {std * 100:.1f}"
-    return f"{mean * 100:.1f}"
+        return f"{mean * 100:.1f} $\\pm$ {std * 100:.1f}".replace(".", "{,}")
+    return f"{mean * 100:.1f}".replace(".", "{,}")  # dấu phẩy thập phân, khớp văn bản tiếng Việt
 
 
 def write_latex_tables(main_df: pd.DataFrame, flip_df: pd.DataFrame):
@@ -439,6 +439,7 @@ def write_latex_tables(main_df: pd.DataFrame, flip_df: pd.DataFrame):
         r"\small",
         r"\caption{Macro-F1 trên tập test ViHSD và độ chính xác (\%) trên bộ kiểm thử hành vi v1}",
         r"\label{tab:main}",
+        r"\resizebox{\linewidth}{!}{%",
         r"\begin{tabular}{@{}lcccc@{}}",
         r"\toprule",
         r"\textbf{Mô hình} & \textbf{F1 ViHSD} & \textbf{Acc (ViHSD)} & \textbf{Acc (Intent -- HATE)} & \textbf{Acc (Intent -- OFF+HATE)} \\",
@@ -454,7 +455,7 @@ def write_latex_tables(main_df: pd.DataFrame, flip_df: pd.DataFrame):
         lines.append(f"{name} & {f1_str} & {acc_v} & {acc_s} & {acc_b} \\\\")
     lines += [
         r"\bottomrule",
-        r"\end{tabular}",
+        r"\end{tabular}}",
         r"\end{table}",
     ]
     (TABLES_DIR / "tab_main.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -467,6 +468,7 @@ def write_latex_tables(main_df: pd.DataFrame, flip_df: pd.DataFrame):
         r"\small",
         r"\caption{Tỉ lệ lật nhãn ý định (\%, ánh xạ HATE $\rightarrow$ CÔNG KÍCH) trên các cặp phản thực cùng ý định và tỉ lệ đúng cả cặp F6}",
         r"\label{tab:flip}",
+        r"\resizebox{\linewidth}{!}{%",
         r"\begin{tabular}{@{}lccccccc@{}}",
         r"\toprule",
         r"\textbf{Mô hình} & \textbf{F1} & \textbf{F2} & \textbf{F3} & \textbf{F4$\leftrightarrow$F5a} & \textbf{F7} & \textbf{Tổng (91 cặp)} & \textbf{F6 đúng cả cặp} \\",
@@ -486,7 +488,7 @@ def write_latex_tables(main_df: pd.DataFrame, flip_df: pd.DataFrame):
         lines.append(f"{name} & " + " & ".join(cells) + r" \\")
     lines += [
         r"\bottomrule",
-        r"\end{tabular}",
+        r"\end{tabular}}",
         r"\end{table}",
     ]
     (TABLES_DIR / "tab_flip.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -521,15 +523,16 @@ def plot_heatmaps(by_func_df: pd.DataFrame, models_ordered: list[str]):
         for i in range(mat.shape[0]):
             for j in range(mat.shape[1]):
                 val = mat[i, j]
-                txt = "--" if np.isnan(val) else f"{val:.1f}"
+                txt = "--" if np.isnan(val) else f"{val:.1f}".replace(".", ",")
                 color = "white" if (not np.isnan(val) and (val < 28 or val > 82)) else "black"
                 ax.text(j, i, txt, ha="center", va="center", color=color, fontsize=8.5, fontweight="bold")
         return im
 
-    fig_w = max(10.5, 3.4 + 1.45 * len(models_ordered) * 2)
-    fig, axes = plt.subplots(1, 2, figsize=(fig_w, 6.4), constrained_layout=True)
-    draw_panel(axes[0], mat_strict, "(a) Acc theo ý định\n(chỉ HATE = CÔNG KÍCH)", show_y=True)
-    im = draw_panel(axes[1], mat_broad, "(b) Acc theo ý định\n(OFFENSIVE + HATE = CÔNG KÍCH)", show_y=False)
+    # Hai panel xếp chồng dọc để mỗi panel chiếm trọn chiều rộng trang A4
+    fig_w = max(8.0, 2.6 + 0.95 * len(models_ordered))
+    fig, axes = plt.subplots(2, 1, figsize=(fig_w, 10.5), constrained_layout=True)
+    draw_panel(axes[0], mat_strict, "(a) Acc theo ý định (chỉ HATE = CÔNG KÍCH)", show_y=True)
+    im = draw_panel(axes[1], mat_broad, "(b) Acc theo ý định (OFFENSIVE + HATE = CÔNG KÍCH)", show_y=True)
     cbar = fig.colorbar(im, ax=axes, fraction=0.022, pad=0.02)
     cbar.set_label("Độ chính xác (%)", fontsize=9.5)
     fig.savefig(FIGURES_DIR / "heatmap.pdf", bbox_inches="tight")

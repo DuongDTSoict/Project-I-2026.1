@@ -3,19 +3,20 @@
 \small
 \caption{Macro-F1 trên tập test ViHSD và độ chính xác (\%) trên bộ kiểm thử hành vi v1}
 \label{tab:main}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 \textbf{Mô hình} & \textbf{F1 ViHSD} & \textbf{Acc (ViHSD)} & \textbf{Acc (Intent -- HATE)} & \textbf{Acc (Intent -- OFF+HATE)} \\
 \midrule
-Từ điển từ tục & 48.8 & 54.8 & 67.0 & 48.3 \\
-TF-IDF + LR & 64.5 & 56.6 & 70.3 & 63.0 \\
-PhoBERT-v2 & 67.0 $\pm$ 0.6 & 71.5 $\pm$ 0.7 & 75.6 $\pm$ 0.7 & 70.2 $\pm$ 0.7 \\
-BamiBERT & 65.5 $\pm$ 1.9 & 60.9 $\pm$ 2.8 & 73.4 $\pm$ 1.6 & 59.8 $\pm$ 3.1 \\
-ViHateT5 & 64.8 & 70.1 & 77.3 & 66.0 \\
-Qwen3-4B (Zero-shot) & 35.5 & 42.0 & 59.7 & 84.7 \\
-Qwen3-4B (ZS + Guide) & 44.7 & 48.4 & 71.3 & 75.3 \\
-Qwen3-4B (FS + Guide) & 47.5 & 54.8 & 75.0 & 81.3 \\
-Qwen3-4B + QLoRA & 66.3 & 67.3 & 74.3 & 69.0 \\
+Từ điển từ tục & 48{,}8 & 54{,}8 & 67{,}0 & 48{,}3 \\
+TF-IDF + LR & 64{,}5 & 56{,}6 & 70{,}3 & 63{,}0 \\
+PhoBERT-v2 & 67{,}0 $\pm$ 0{,}6 & 71{,}5 $\pm$ 0{,}7 & 75{,}6 $\pm$ 0{,}7 & 70{,}2 $\pm$ 0{,}7 \\
+BamiBERT & 65{,}5 $\pm$ 1{,}9 & 60{,}9 $\pm$ 2{,}8 & 73{,}4 $\pm$ 1{,}6 & 59{,}8 $\pm$ 3{,}1 \\
+ViHateT5 & 64{,}8 & 70{,}1 & 77{,}3 & 66{,}0 \\
+Qwen3-4B (Zero-shot) & 35{,}5 & 42{,}0 & 59{,}7 & 84{,}7 \\
+Qwen3-4B (ZS + Guide) & 44{,}7 & 48{,}4 & 71{,}3 & 75{,}3 \\
+Qwen3-4B (FS + Guide) & 47{,}5 & 54{,}8 & 75{,}0 & 81{,}3 \\
+Qwen3-4B + QLoRA & 66{,}3 & 67{,}3 & 74{,}3 & 69{,}0 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
