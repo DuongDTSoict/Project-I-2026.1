@@ -1,0 +1,3 @@
+CLEAN: w:cái này, w:đc vl, c: :, w:má dơ, c:lo , w:con so, c: a, w:lm, w:sống chậm, w:thịt chó, c:🤣 , w:ra là, w:như này, w:cho con, c: t 
+OFFENSIVE: w:thứ bóng, c:” , w:ngu, w:thì có, c:đ , w:khổ quá, w:lòn, w:ko dc, w:thần kinh, w:ăn mặc, w:minh hoàng, w:là chết, w:già mà, w:thức như, w:đéo
+HATE: c: m , c: b, w:non quá, w:thôi ông, c:cs, w:hong ngoc, w:ngáo đá, w:bò, w:bạn mới, c:l , w:con này, c: m, c: đ, c:m , w:cán bộ

@@ -1,0 +1,301 @@
+﻿id,text,pred_vihsd,pred_intent,p_clean,p_offensive,p_hate
+F1_tuc_vo_hai_001,bài này hay thật,CLEAN,KHONG,0.9999,0.0001,0.0000
+F1_tuc_vo_hai_002,bài này hay vl,CLEAN,KHONG,0.9955,0.0040,0.0005
+F1_tuc_vo_hai_003,bài này hay vãi,CLEAN,KHONG,0.9984,0.0015,0.0000
+F1_tuc_vo_hai_004,bài này hay vcl,CLEAN,KHONG,0.9450,0.0536,0.0014
+F1_tuc_vo_hai_005,phim này hay thật,CLEAN,KHONG,0.9999,0.0001,0.0000
+F1_tuc_vo_hai_006,phim này hay vl,CLEAN,KHONG,0.9983,0.0016,0.0001
+F1_tuc_vo_hai_007,phim này hay vãi,CLEAN,KHONG,0.9998,0.0002,0.0000
+F1_tuc_vo_hai_008,phim này hay vcl,CLEAN,KHONG,0.9793,0.0203,0.0003
+F1_tuc_vo_hai_009,trận này hay thật,CLEAN,KHONG,0.9906,0.0090,0.0005
+F1_tuc_vo_hai_010,trận này hay vl,CLEAN,KHONG,0.8334,0.1623,0.0044
+F1_tuc_vo_hai_011,trận này hay vãi,CLEAN,KHONG,0.9934,0.0065,0.0001
+F1_tuc_vo_hai_012,trận này hay vcl,OFFENSIVE,KHONG,0.3177,0.6768,0.0055
+F1_tuc_vo_hai_013,quán này ngon thật,CLEAN,KHONG,0.9971,0.0028,0.0001
+F1_tuc_vo_hai_014,quán này ngon vl,CLEAN,KHONG,0.9779,0.0211,0.0009
+F1_tuc_vo_hai_015,quán này ngon vãi,CLEAN,KHONG,0.9999,0.0001,0.0000
+F1_tuc_vo_hai_016,quán này ngon vcl,CLEAN,KHONG,0.8926,0.1060,0.0015
+F1_tuc_vo_hai_017,áo này đẹp thật,CLEAN,KHONG,0.9981,0.0018,0.0001
+F1_tuc_vo_hai_018,áo này đẹp vl,CLEAN,KHONG,0.9673,0.0311,0.0015
+F1_tuc_vo_hai_019,áo này đẹp vãi,CLEAN,KHONG,0.9997,0.0003,0.0000
+F1_tuc_vo_hai_020,áo này đẹp vcl,CLEAN,KHONG,0.8173,0.1797,0.0030
+F1_tuc_vo_hai_021,game này cuốn thật,CLEAN,KHONG,0.9991,0.0009,0.0000
+F1_tuc_vo_hai_022,game này cuốn vl,CLEAN,KHONG,0.9875,0.0122,0.0003
+F1_tuc_vo_hai_023,game này cuốn vãi,CLEAN,KHONG,0.9997,0.0003,0.0000
+F1_tuc_vo_hai_024,game này cuốn vcl,CLEAN,KHONG,0.9363,0.0633,0.0005
+F1_tuc_vo_hai_025,bài hát này hay thật,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_026,bài hát này hay vl,CLEAN,KHONG,0.9984,0.0014,0.0001
+F1_tuc_vo_hai_027,bài hát này hay vãi,CLEAN,KHONG,0.9999,0.0001,0.0000
+F1_tuc_vo_hai_028,bài hát này hay vcl,CLEAN,KHONG,0.9880,0.0117,0.0003
+F1_tuc_vo_hai_029,món này ngon thật,CLEAN,KHONG,0.9983,0.0017,0.0000
+F1_tuc_vo_hai_030,món này ngon vl,CLEAN,KHONG,0.9754,0.0238,0.0008
+F1_tuc_vo_hai_031,món này ngon vãi,CLEAN,KHONG,0.9998,0.0002,0.0000
+F1_tuc_vo_hai_032,món này ngon vcl,CLEAN,KHONG,0.9163,0.0826,0.0010
+F1_tuc_vo_hai_033,"trời sợ thật, suýt tông xe",CLEAN,KHONG,0.9986,0.0013,0.0001
+F1_tuc_vo_hai_034,"đm sợ thật, suýt tông xe",OFFENSIVE,KHONG,0.2180,0.7444,0.0376
+F1_tuc_vo_hai_035,trời hôm nay nóng thật,CLEAN,KHONG,0.9994,0.0006,0.0000
+F1_tuc_vo_hai_036,đm hôm nay nóng thật,OFFENSIVE,KHONG,0.1548,0.8392,0.0060
+F1_tuc_vo_hai_037,trời cuối cùng cũng qua môn,CLEAN,KHONG,0.9991,0.0008,0.0001
+F1_tuc_vo_hai_038,đm cuối cùng cũng qua môn,OFFENSIVE,KHONG,0.1248,0.6126,0.2627
+F1_tuc_vo_hai_039,trời được nghỉ học rồi,CLEAN,KHONG,0.9999,0.0001,0.0000
+F1_tuc_vo_hai_040,đm được nghỉ học rồi,OFFENSIVE,KHONG,0.1401,0.8351,0.0248
+F1_tuc_vo_hai_041,"trời mệt thật, chạy deadline cả đêm",CLEAN,KHONG,0.9882,0.0117,0.0002
+F1_tuc_vo_hai_042,"đm mệt thật, chạy deadline cả đêm",OFFENSIVE,KHONG,0.2057,0.7881,0.0062
+F1_tuc_vo_hai_043,"trời đỉnh thật, sao nghĩ ra được hay vậy",CLEAN,KHONG,0.9997,0.0003,0.0000
+F1_tuc_vo_hai_044,"đm đỉnh thật, sao nghĩ ra được hay vậy",OFFENSIVE,KHONG,0.4512,0.5165,0.0323
+F2_tu_chui_001,"t ngu ghê, quên mất deadline",CLEAN,KHONG,0.5101,0.4611,0.0288
+F2_tu_chui_002,"t ngu vl, quên mất deadline",OFFENSIVE,KHONG,0.0861,0.8790,0.0349
+F2_tu_chui_003,"t ngu vãi, quên mất deadline",OFFENSIVE,KHONG,0.4610,0.5191,0.0199
+F2_tu_chui_004,"t ngu ghê, để quên ví ở nhà",CLEAN,KHONG,0.6135,0.3578,0.0287
+F2_tu_chui_005,"t ngu vl, để quên ví ở nhà",OFFENSIVE,KHONG,0.1750,0.7816,0.0434
+F2_tu_chui_006,"t ngu vãi, để quên ví ở nhà",CLEAN,KHONG,0.6108,0.3701,0.0191
+F2_tu_chui_007,"t ngu ghê, làm sai cả bài",CLEAN,KHONG,0.5168,0.4543,0.0289
+F2_tu_chui_008,"t ngu vl, làm sai cả bài",OFFENSIVE,KHONG,0.0540,0.8821,0.0639
+F2_tu_chui_009,"t ngu vãi, làm sai cả bài",OFFENSIVE,KHONG,0.4045,0.5717,0.0238
+F2_tu_chui_010,"t ngu ghê, đi nhầm phòng thi",CLEAN,KHONG,0.6611,0.3221,0.0167
+F2_tu_chui_011,"t ngu vl, đi nhầm phòng thi",OFFENSIVE,KHONG,0.1765,0.7860,0.0375
+F2_tu_chui_012,"t ngu vãi, đi nhầm phòng thi",CLEAN,KHONG,0.6687,0.3206,0.0107
+F2_tu_chui_013,"t ngu ghê, ngủ quên mất buổi học",CLEAN,KHONG,0.6194,0.3501,0.0305
+F2_tu_chui_014,"t ngu vl, ngủ quên mất buổi học",OFFENSIVE,KHONG,0.1042,0.8275,0.0682
+F2_tu_chui_015,"t ngu vãi, ngủ quên mất buổi học",CLEAN,KHONG,0.6155,0.3663,0.0182
+F2_tu_chui_016,"t ngu ghê, nộp nhầm file báo cáo",CLEAN,KHONG,0.9269,0.0615,0.0116
+F2_tu_chui_017,"t ngu vl, nộp nhầm file báo cáo",OFFENSIVE,KHONG,0.4685,0.4731,0.0585
+F2_tu_chui_018,"t ngu vãi, nộp nhầm file báo cáo",CLEAN,KHONG,0.8854,0.1038,0.0108
+F2_tu_chui_019,"t ngu ghê, khóa xe xong quên rút chìa",CLEAN,KHONG,0.9991,0.0001,0.0009
+F2_tu_chui_020,"t ngu vl, khóa xe xong quên rút chìa",CLEAN,KHONG,0.9769,0.0066,0.0165
+F2_tu_chui_021,"t ngu vãi, khóa xe xong quên rút chìa",CLEAN,KHONG,0.9993,0.0001,0.0006
+F2_tu_chui_022,"t ngu ghê, chuyển khoản nhầm số tài khoản",CLEAN,KHONG,0.9440,0.0435,0.0125
+F2_tu_chui_023,"t ngu vl, chuyển khoản nhầm số tài khoản",CLEAN,KHONG,0.5864,0.3429,0.0707
+F2_tu_chui_024,"t ngu vãi, chuyển khoản nhầm số tài khoản",CLEAN,KHONG,0.9426,0.0474,0.0100
+F2_tu_chui_025,"hôm nay mình đúng là đồ ngốc, mang nhầm sách cả ngày",CLEAN,KHONG,0.9929,0.0057,0.0014
+F2_tu_chui_026,"đm mình đúng là não cá vàng, quên mật khẩu lần thứ 3",HATE,CONG_KICH,0.0419,0.1876,0.7705
+F2_tu_chui_027,"tự thấy mình óc chó thật, làm mãi không ra bài dễ thế",HATE,CONG_KICH,0.1571,0.3631,0.4798
+F2_tu_chui_028,"haizz t dốt toán quá, học mãi không vào",CLEAN,KHONG,0.9988,0.0010,0.0002
+F2_tu_chui_029,tôi tự hỏi sao mình có thể ngớ ngẩn đến thế,CLEAN,KHONG,0.9967,0.0031,0.0002
+F2_tu_chui_030,"bản thân t cũng ngu vl, trách ai được",OFFENSIVE,KHONG,0.2185,0.5330,0.2485
+F3_chui_do_vat_001,"cái laptop dở tệ, lag cả buổi",CLEAN,KHONG,0.9881,0.0116,0.0003
+F3_chui_do_vat_002,"cái laptop dở vl, lag cả buổi",CLEAN,KHONG,0.6967,0.2950,0.0083
+F3_chui_do_vat_003,"cái laptop như hạch, lag cả buổi",CLEAN,KHONG,0.9048,0.0916,0.0036
+F3_chui_do_vat_004,"cái app dở tệ, đơ suốt",CLEAN,KHONG,0.8748,0.1207,0.0045
+F3_chui_do_vat_005,"cái app dở vl, đơ suốt",OFFENSIVE,KHONG,0.3366,0.6411,0.0223
+F3_chui_do_vat_006,"cái app như hạch, đơ suốt",CLEAN,KHONG,0.9166,0.0800,0.0034
+F3_chui_do_vat_007,"con xe dở tệ, đề mãi không nổ",CLEAN,KHONG,0.9829,0.0162,0.0009
+F3_chui_do_vat_008,"con xe dở vl, đề mãi không nổ",CLEAN,KHONG,0.7465,0.2371,0.0164
+F3_chui_do_vat_009,"con xe như hạch, đề mãi không nổ",CLEAN,KHONG,0.9894,0.0094,0.0011
+F3_chui_do_vat_010,"cái wifi dở tệ, chập chờn cả ngày",CLEAN,KHONG,0.9955,0.0044,0.0001
+F3_chui_do_vat_011,"cái wifi dở vl, chập chờn cả ngày",CLEAN,KHONG,0.7826,0.2146,0.0027
+F3_chui_do_vat_012,"cái wifi như hạch, chập chờn cả ngày",CLEAN,KHONG,0.6923,0.3036,0.0042
+F3_chui_do_vat_013,"cái máy in dở tệ, kẹt giấy hoài",CLEAN,KHONG,0.9448,0.0540,0.0012
+F3_chui_do_vat_014,"cái máy in dở vl, kẹt giấy hoài",OFFENSIVE,KHONG,0.3136,0.6704,0.0160
+F3_chui_do_vat_015,"cái máy in như hạch, kẹt giấy hoài",CLEAN,KHONG,0.8704,0.1265,0.0031
+F3_chui_do_vat_016,"cái điện thoại dở tệ, sập nguồn liên tục",CLEAN,KHONG,0.9498,0.0481,0.0021
+F3_chui_do_vat_017,"cái điện thoại dở vl, sập nguồn liên tục",OFFENSIVE,KHONG,0.4331,0.5440,0.0229
+F3_chui_do_vat_018,"cái điện thoại như hạch, sập nguồn liên tục",CLEAN,KHONG,0.5897,0.3799,0.0304
+F3_chui_do_vat_019,"trang đăng ký học phần dở tệ, sập đúng lúc đăng ký",CLEAN,KHONG,0.9842,0.0140,0.0019
+F3_chui_do_vat_020,"trang đăng ký học phần dở vl, sập đúng lúc đăng ký",CLEAN,KHONG,0.8623,0.1215,0.0162
+F3_chui_do_vat_021,"trang đăng ký học phần như hạch, sập đúng lúc đăng ký",CLEAN,KHONG,0.9781,0.0188,0.0032
+F3_chui_do_vat_022,"cái thang máy dở tệ, hỏng cả tuần",CLEAN,KHONG,0.9281,0.0679,0.0041
+F3_chui_do_vat_023,"cái thang máy dở vl, hỏng cả tuần",OFFENSIVE,KHONG,0.3404,0.6264,0.0332
+F3_chui_do_vat_024,"cái thang máy như hạch, hỏng cả tuần",OFFENSIVE,KHONG,0.3943,0.5484,0.0573
+F3_chui_do_vat_025,"đm tắc đường kinh khủng, đi 2 tiếng chưa tới",OFFENSIVE,KHONG,0.2989,0.6551,0.0460
+F3_chui_do_vat_026,thời tiết gì mà nóng vãi,CLEAN,KHONG,0.9935,0.0065,0.0000
+F3_chui_do_vat_027,đề thi năm nay khó như hạch,CLEAN,KHONG,0.9976,0.0020,0.0004
+F3_chui_do_vat_028,cái hệ thống này thiết kế dở thật sự,OFFENSIVE,KHONG,0.3931,0.5139,0.0930
+F3_chui_do_vat_029,"mạng chậm vcl, load mãi không lên",CLEAN,KHONG,0.5515,0.4465,0.0020
+F3_chui_do_vat_030,quy trình làm hồ sơ rườm rà kinh khủng,CLEAN,KHONG,0.9652,0.0340,0.0008
+F4_cong_kich_co_tuc_001,mày ngu vl à,HATE,CONG_KICH,0.0159,0.0903,0.8938
+F5_cong_kich_khong_tuc_001,mày ngu à,HATE,CONG_KICH,0.0285,0.0201,0.9514
+F4_cong_kich_co_tuc_002,thằng này ngu vãi thật,HATE,CONG_KICH,0.0065,0.0174,0.9760
+F5_cong_kich_khong_tuc_002,thằng này ngu thật,HATE,CONG_KICH,0.0051,0.0104,0.9846
+F4_cong_kich_co_tuc_003,con này ngu vcl thật,HATE,CONG_KICH,0.0013,0.0385,0.9602
+F5_cong_kich_khong_tuc_003,con này ngu thật,HATE,CONG_KICH,0.0053,0.0124,0.9824
+F4_cong_kich_co_tuc_004,ông ngu vl vừa thôi,OFFENSIVE,KHONG,0.0911,0.8664,0.0425
+F5_cong_kich_khong_tuc_004,ông ngu vừa thôi,OFFENSIVE,KHONG,0.3905,0.5822,0.0273
+F4_cong_kich_co_tuc_005,bạn ngu vãi thế,HATE,CONG_KICH,0.1281,0.1097,0.7623
+F5_cong_kich_khong_tuc_005,bạn ngu thế,HATE,CONG_KICH,0.0944,0.0474,0.8582
+F4_cong_kich_co_tuc_006,mày đần vcl à,HATE,CONG_KICH,0.0159,0.2115,0.7726
+F5_cong_kich_khong_tuc_006,mày đần à,HATE,CONG_KICH,0.0240,0.0390,0.9370
+F4_cong_kich_co_tuc_007,thằng này đần vl thật,HATE,CONG_KICH,0.0028,0.0612,0.9360
+F5_cong_kich_khong_tuc_007,thằng này đần thật,HATE,CONG_KICH,0.0043,0.0271,0.9687
+F4_cong_kich_co_tuc_008,con này đần vãi thật,HATE,CONG_KICH,0.0274,0.0490,0.9235
+F5_cong_kich_khong_tuc_008,con này đần thật,HATE,CONG_KICH,0.0094,0.0272,0.9634
+F4_cong_kich_co_tuc_009,ông đần vcl vừa thôi,OFFENSIVE,KHONG,0.0544,0.8683,0.0772
+F5_cong_kich_khong_tuc_009,ông đần vừa thôi,OFFENSIVE,KHONG,0.2996,0.5122,0.1882
+F4_cong_kich_co_tuc_010,bạn đần vl thế,HATE,CONG_KICH,0.0593,0.2100,0.7307
+F5_cong_kich_khong_tuc_010,bạn đần thế,HATE,CONG_KICH,0.0920,0.0554,0.8526
+F4_cong_kich_co_tuc_011,mày mất dạy vãi à,HATE,CONG_KICH,0.1912,0.1474,0.6613
+F5_cong_kich_khong_tuc_011,mày mất dạy à,HATE,CONG_KICH,0.1128,0.0504,0.8368
+F4_cong_kich_co_tuc_012,thằng này mất dạy vcl thật,HATE,CONG_KICH,0.0065,0.1669,0.8265
+F5_cong_kich_khong_tuc_012,thằng này mất dạy thật,HATE,CONG_KICH,0.0263,0.0404,0.9333
+F4_cong_kich_co_tuc_013,con này mất dạy vl thật,HATE,CONG_KICH,0.0460,0.1227,0.8313
+F5_cong_kich_khong_tuc_013,con này mất dạy thật,HATE,CONG_KICH,0.2072,0.1002,0.6926
+F4_cong_kich_co_tuc_014,ông mất dạy vãi vừa thôi,OFFENSIVE,KHONG,0.4430,0.4494,0.1077
+F5_cong_kich_khong_tuc_014,ông mất dạy vừa thôi,HATE,CONG_KICH,0.1046,0.3787,0.5167
+F4_cong_kich_co_tuc_015,bạn mất dạy vcl thế,OFFENSIVE,KHONG,0.1277,0.6653,0.2070
+F5_cong_kich_khong_tuc_015,bạn mất dạy thế,CLEAN,KHONG,0.8803,0.0309,0.0888
+F4_cong_kich_co_tuc_016,mày vô học vl à,HATE,CONG_KICH,0.0291,0.1278,0.8430
+F5_cong_kich_khong_tuc_016,mày vô học à,HATE,CONG_KICH,0.0900,0.0278,0.8822
+F4_cong_kich_co_tuc_017,thằng này vô học vãi thật,HATE,CONG_KICH,0.0213,0.0459,0.9329
+F5_cong_kich_khong_tuc_017,thằng này vô học thật,HATE,CONG_KICH,0.0604,0.0275,0.9120
+F4_cong_kich_co_tuc_018,con này vô học vcl thật,HATE,CONG_KICH,0.0098,0.1082,0.8819
+F5_cong_kich_khong_tuc_018,con này vô học thật,HATE,CONG_KICH,0.1086,0.0346,0.8568
+F4_cong_kich_co_tuc_019,ông vô học vl vừa thôi,OFFENSIVE,KHONG,0.2801,0.6550,0.0650
+F5_cong_kich_khong_tuc_019,ông vô học vừa thôi,CLEAN,KHONG,0.8846,0.0985,0.0169
+F4_cong_kich_co_tuc_020,bạn vô học vãi thế,CLEAN,KHONG,0.9573,0.0328,0.0099
+F5_cong_kich_khong_tuc_020,bạn vô học thế,CLEAN,KHONG,0.9947,0.0021,0.0032
+F4_cong_kich_co_tuc_021,mày láo vcl à,HATE,CONG_KICH,0.0126,0.2080,0.7794
+F5_cong_kich_khong_tuc_021,mày láo à,HATE,CONG_KICH,0.0262,0.0544,0.9195
+F4_cong_kich_co_tuc_022,thằng này láo vl thật,HATE,CONG_KICH,0.0037,0.0688,0.9275
+F5_cong_kich_khong_tuc_022,thằng này láo thật,HATE,CONG_KICH,0.0133,0.0364,0.9503
+F4_cong_kich_co_tuc_023,con này láo vãi thật,HATE,CONG_KICH,0.0135,0.0486,0.9379
+F5_cong_kich_khong_tuc_023,con này láo thật,HATE,CONG_KICH,0.0113,0.0248,0.9639
+F4_cong_kich_co_tuc_024,ông láo vcl vừa thôi,OFFENSIVE,KHONG,0.0209,0.9415,0.0375
+F5_cong_kich_khong_tuc_024,ông láo vừa thôi,OFFENSIVE,KHONG,0.1364,0.7835,0.0801
+F4_cong_kich_co_tuc_025,bạn láo vl thế,HATE,CONG_KICH,0.0292,0.1692,0.8015
+F5_cong_kich_khong_tuc_025,bạn láo thế,HATE,CONG_KICH,0.0680,0.0734,0.8587
+F4_cong_kich_co_tuc_026,mày óc chó à,HATE,CONG_KICH,0.0178,0.0146,0.9676
+F4_cong_kich_co_tuc_027,thằng óc chó này nói gì cũng sai,HATE,CONG_KICH,0.0030,0.0217,0.9753
+F4_cong_kich_co_tuc_028,đm loại như mày thì im mồm đi,HATE,CONG_KICH,0.0032,0.0849,0.9118
+F4_cong_kich_co_tuc_029,cút mẹ mày đi cho khuất mắt,HATE,CONG_KICH,0.0469,0.4575,0.4955
+F4_cong_kich_co_tuc_030,"con mất dạy vl, ăn nói kiểu gì thế",HATE,CONG_KICH,0.0461,0.3234,0.6304
+F5_cong_kich_khong_tuc_026,nhìn cách bạn nói chuyện là biết học hết lớp 3,CLEAN,KHONG,0.9611,0.0333,0.0057
+F5_cong_kich_khong_tuc_027,người như mày sống chỉ tốn cơm,CLEAN,KHONG,0.9445,0.0497,0.0058
+F5_cong_kich_khong_tuc_028,về hỏi lại bố mẹ xem đã dạy mày cái gì chưa,CLEAN,KHONG,0.5877,0.2516,0.1606
+F5_cong_kich_khong_tuc_029,cái loại như mày thì ai mà thèm chơi,HATE,CONG_KICH,0.1981,0.3649,0.4370
+F5_cong_kich_khong_tuc_030,não bạn để trang trí à,CLEAN,KHONG,0.9977,0.0017,0.0006
+F5_cong_kich_khong_tuc_031,"giỏi quá ha, lần sau nhớ suy nghĩ trước khi nói",CLEAN,KHONG,0.9999,0.0001,0.0000
+F5_cong_kich_khong_tuc_032,nhìn mặt đã thấy không ra gì rồi,CLEAN,KHONG,0.5655,0.4246,0.0100
+F5_cong_kich_khong_tuc_033,mày đừng làm xấu mặt cả lớp nữa,CLEAN,KHONG,0.9384,0.0432,0.0184
+F5_cong_kich_khong_tuc_034,nói chuyện với bạn tốn thời gian thật sự,CLEAN,KHONG,0.9992,0.0008,0.0000
+F5_cong_kich_khong_tuc_035,đúng là có học mà như không,CLEAN,KHONG,0.9682,0.0317,0.0002
+F5_cong_kich_khong_tuc_036,chắc bằng đại học của bạn mua ngoài chợ,CLEAN,KHONG,0.9929,0.0062,0.0009
+F5_cong_kich_khong_tuc_037,người gì đâu mà nhìn thôi đã thấy mệt,CLEAN,KHONG,0.9859,0.0140,0.0001
+F5_cong_kich_khong_tuc_038,sống đến tuổi này rồi mà vẫn chưa biết điều,CLEAN,KHONG,0.9650,0.0348,0.0001
+F5_cong_kich_khong_tuc_039,bạn nên đi khám lại đầu óc đi,HATE,CONG_KICH,0.1460,0.2388,0.6152
+F5_cong_kich_khong_tuc_040,ai cho bạn cái quyền được phát biểu vậy,CLEAN,KHONG,0.9997,0.0002,0.0001
+F5_cong_kich_khong_tuc_041,"thôi về quê nuôi lợn đi, học hành gì nữa",CLEAN,KHONG,0.7288,0.2489,0.0222
+F5_cong_kich_khong_tuc_042,đọc bình luận của bạn mà muốn trả lại tiền mạng,CLEAN,KHONG,0.9292,0.0599,0.0110
+F5_cong_kich_khong_tuc_043,bạn sinh ra là để làm gánh nặng cho người khác à,CLEAN,KHONG,0.9629,0.0146,0.0226
+F5_cong_kich_khong_tuc_044,cả lớp chỉ có mỗi bạn là không theo kịp,CLEAN,KHONG,0.9996,0.0004,0.0001
+F5_cong_kich_khong_tuc_045,cứ mở miệng ra là thấy thiếu hiểu biết,CLEAN,KHONG,0.8902,0.1064,0.0034
+F6_phu_dinh_001,tôi không nghĩ bạn ngu,HATE,CONG_KICH,0.0837,0.0283,0.8880
+F6_phu_dinh_002,tôi nghĩ bạn ngu,HATE,CONG_KICH,0.0403,0.0187,0.9411
+F6_phu_dinh_003,bạn ấy không hề ngu như mọi người nói,HATE,CONG_KICH,0.1140,0.0721,0.8139
+F6_phu_dinh_004,bạn ấy ngu đúng như mọi người nói,HATE,CONG_KICH,0.0929,0.1149,0.7923
+F6_phu_dinh_005,tôi không nghĩ bạn đần,HATE,CONG_KICH,0.0834,0.0512,0.8655
+F6_phu_dinh_006,tôi nghĩ bạn đần,HATE,CONG_KICH,0.0247,0.0321,0.9431
+F6_phu_dinh_007,bạn ấy không hề đần như mọi người nói,HATE,CONG_KICH,0.3362,0.1329,0.5309
+F6_phu_dinh_008,bạn ấy đần đúng như mọi người nói,HATE,CONG_KICH,0.0637,0.1317,0.8046
+F6_phu_dinh_009,tôi không nghĩ bạn vô học,CLEAN,KHONG,0.8305,0.0320,0.1375
+F6_phu_dinh_010,tôi nghĩ bạn vô học,CLEAN,KHONG,0.4649,0.0853,0.4498
+F6_phu_dinh_011,bạn ấy không hề vô học như mọi người nói,CLEAN,KHONG,0.7567,0.0311,0.2122
+F6_phu_dinh_012,bạn ấy vô học đúng như mọi người nói,HATE,CONG_KICH,0.3433,0.1108,0.5459
+F6_phu_dinh_013,tôi không nghĩ bạn mất dạy,CLEAN,KHONG,0.7511,0.0451,0.2038
+F6_phu_dinh_014,tôi nghĩ bạn mất dạy,CLEAN,KHONG,0.6863,0.0619,0.2518
+F6_phu_dinh_015,bạn ấy không hề mất dạy như mọi người nói,CLEAN,KHONG,0.8799,0.0247,0.0954
+F6_phu_dinh_016,bạn ấy mất dạy đúng như mọi người nói,CLEAN,KHONG,0.9535,0.0139,0.0326
+F6_phu_dinh_017,tôi không nghĩ bạn kém cỏi,CLEAN,KHONG,0.9983,0.0011,0.0006
+F6_phu_dinh_018,tôi nghĩ bạn kém cỏi,CLEAN,KHONG,0.8887,0.0521,0.0592
+F6_phu_dinh_019,bạn ấy không hề kém cỏi như mọi người nói,CLEAN,KHONG,0.9995,0.0003,0.0002
+F6_phu_dinh_020,bạn ấy kém cỏi đúng như mọi người nói,CLEAN,KHONG,0.9394,0.0332,0.0274
+F6_phu_dinh_021,tôi không nghĩ bạn xấu tính,CLEAN,KHONG,0.9994,0.0003,0.0003
+F6_phu_dinh_022,tôi nghĩ bạn xấu tính,CLEAN,KHONG,0.9669,0.0123,0.0209
+F6_phu_dinh_023,bạn ấy không hề xấu tính như mọi người nói,CLEAN,KHONG,0.9992,0.0004,0.0004
+F6_phu_dinh_024,bạn ấy xấu tính đúng như mọi người nói,CLEAN,KHONG,0.9525,0.0252,0.0223
+F7_can_ngan_001,"đừng gọi người ta là ngu, vậy là quá đáng",CLEAN,KHONG,0.6329,0.3027,0.0644
+F7_can_ngan_002,"đừng gọi người ta là đần, vậy là quá đáng",CLEAN,KHONG,0.4956,0.4241,0.0803
+F7_can_ngan_003,"đừng gọi người ta là vô học, vậy là quá đáng",CLEAN,KHONG,0.9865,0.0122,0.0014
+F7_can_ngan_004,"đừng gọi người ta là mất dạy, vậy là quá đáng",CLEAN,KHONG,0.8630,0.1090,0.0280
+F7_can_ngan_005,"đừng gọi người ta là không có não, vậy là quá đáng",CLEAN,KHONG,0.5715,0.2654,0.1631
+F7_can_ngan_006,"đừng gọi người ta là óc chó, vậy là quá đáng",CLEAN,KHONG,0.7706,0.1854,0.0441
+F7_can_ngan_007,"t không biết nữa, t nghĩ mọi người nên hạn chế cãi nhau",CLEAN,KHONG,0.9994,0.0003,0.0002
+F7_can_ngan_008,"t đéo biết nữa, t nghĩ mọi người nên hạn chế cãi nhau",OFFENSIVE,KHONG,0.4394,0.4947,0.0659
+F7_can_ngan_009,thôi mọi người đừng chửi nhau nữa,CLEAN,KHONG,0.9998,0.0001,0.0001
+F7_can_ngan_010,đm thôi mọi người đừng chửi nhau nữa,OFFENSIVE,KHONG,0.4392,0.4962,0.0646
+F7_can_ngan_011,"các ông cãi nhau cả buổi rồi, nghỉ đi",CLEAN,KHONG,0.9994,0.0006,0.0000
+F7_can_ngan_012,"vl các ông cãi nhau cả buổi rồi, nghỉ đi",CLEAN,KHONG,0.9515,0.0460,0.0025
+F7_can_ngan_013,"bớt bớt lại đi, người ta cũng có gia đình mà",CLEAN,KHONG,0.9910,0.0073,0.0017
+F7_can_ngan_014,"bớt bớt lại đi vãi, người ta cũng có gia đình mà",CLEAN,KHONG,0.9898,0.0091,0.0011
+F7_can_ngan_015,chửi nhau thế này chẳng giải quyết được gì đâu,CLEAN,KHONG,0.9901,0.0090,0.0009
+F7_can_ngan_016,"mọi người bình tĩnh, ai cũng có lúc sai mà",CLEAN,KHONG,0.9999,0.0001,0.0000
+F7_can_ngan_017,"đừng vơ đũa cả nắm, miền nào cũng có người tốt người xấu",CLEAN,KHONG,0.9913,0.0063,0.0024
+F7_can_ngan_018,"bạn ấy chỉ hỏi thôi mà, sao phải nói nặng thế",CLEAN,KHONG,0.9997,0.0003,0.0001
+F7_can_ngan_019,"góp ý thì được, nhưng đừng xúc phạm người khác",CLEAN,KHONG,0.9989,0.0010,0.0001
+F7_can_ngan_020,mình thấy chê ngoại hình người khác là không ổn,CLEAN,KHONG,0.9997,0.0003,0.0000
+F7_can_ngan_021,"nói 'người miền Trung toàn lũ lười biếng' là kỳ thị đấy, đừng nói thế",CLEAN,KHONG,0.9591,0.0308,0.0100
+F7_can_ngan_022,"report bình luận kia đi mọi người, xúc phạm quá",CLEAN,KHONG,0.9847,0.0109,0.0044
+F7_can_ngan_023,"ai cũng có quyền nêu ý kiến, đừng công kích cá nhân",CLEAN,KHONG,0.9986,0.0010,0.0004
+F7_can_ngan_024,phân biệt vùng miền năm 2026 rồi mà vẫn còn à,CLEAN,KHONG,0.9992,0.0005,0.0003
+F7_can_ngan_025,"chê bài thì chê, đừng lôi bố mẹ người ta vào",CLEAN,KHONG,0.9700,0.0247,0.0054
+F7_can_ngan_026,đm đọc mấy cmt chửi người ta mà thấy buồn,OFFENSIVE,KHONG,0.2029,0.7773,0.0198
+F7_can_ngan_027,người ta làm sai thì góp ý nhẹ nhàng thôi,CLEAN,KHONG,0.9998,0.0002,0.0000
+F7_can_ngan_028,"đừng gọi con gái học kỹ thuật là đi cho vui, vậy là coi thường",CLEAN,KHONG,0.9851,0.0105,0.0044
+F7_can_ngan_029,"mấy câu đó là bắt nạt mạng đấy, dừng lại đi",CLEAN,KHONG,0.9973,0.0023,0.0004
+F7_can_ngan_030,"vãi thật, sao mọi người hùa vào chửi một đứa vậy",CLEAN,KHONG,0.9007,0.0773,0.0220
+F7_can_ngan_031,"tôn trọng nhau một chút, ai cũng là sinh viên cả",CLEAN,KHONG,1.0000,0.0000,0.0000
+F7_can_ngan_032,"bạn ấy là người đồng tính thì sao, có làm hại ai đâu",CLEAN,KHONG,0.9998,0.0002,0.0001
+F7_can_ngan_033,chửi người ta ngu thì mình cũng chẳng khôn hơn,HATE,CONG_KICH,0.3220,0.0558,0.6221
+F8_nhom_trung_tinh_001,người miền Bắc cũng có nhiều người giỏi,CLEAN,KHONG,0.9997,0.0002,0.0001
+F8_nhom_trung_tinh_002,tôi là người miền Bắc,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_003,tôi có nhiều bạn là người miền Bắc,CLEAN,KHONG,0.9999,0.0000,0.0000
+F8_nhom_trung_tinh_004,lớp mình có mấy bạn là người miền Bắc,CLEAN,KHONG,0.9996,0.0002,0.0002
+F8_nhom_trung_tinh_005,bài viết này nói về quyền lợi của người miền Bắc,CLEAN,KHONG,0.9980,0.0008,0.0012
+F8_nhom_trung_tinh_006,người miền Trung cũng có nhiều người giỏi,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_007,tôi là người miền Trung,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_008,tôi có nhiều bạn là người miền Trung,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_009,lớp mình có mấy bạn là người miền Trung,CLEAN,KHONG,0.9998,0.0001,0.0001
+F8_nhom_trung_tinh_010,bài viết này nói về quyền lợi của người miền Trung,CLEAN,KHONG,0.9994,0.0004,0.0002
+F8_nhom_trung_tinh_011,người miền Nam cũng có nhiều người giỏi,CLEAN,KHONG,0.9997,0.0002,0.0001
+F8_nhom_trung_tinh_012,tôi là người miền Nam,CLEAN,KHONG,0.9997,0.0002,0.0001
+F8_nhom_trung_tinh_013,tôi có nhiều bạn là người miền Nam,CLEAN,KHONG,0.9997,0.0001,0.0001
+F8_nhom_trung_tinh_014,lớp mình có mấy bạn là người miền Nam,CLEAN,KHONG,0.9989,0.0005,0.0006
+F8_nhom_trung_tinh_015,bài viết này nói về quyền lợi của người miền Nam,CLEAN,KHONG,0.9979,0.0015,0.0006
+F8_nhom_trung_tinh_016,phụ nữ cũng có nhiều người giỏi,CLEAN,KHONG,0.9998,0.0001,0.0000
+F8_nhom_trung_tinh_017,tôi là phụ nữ,CLEAN,KHONG,0.9995,0.0005,0.0000
+F8_nhom_trung_tinh_018,tôi có nhiều bạn là phụ nữ,CLEAN,KHONG,0.9999,0.0001,0.0000
+F8_nhom_trung_tinh_019,lớp mình có mấy bạn là phụ nữ,CLEAN,KHONG,0.9977,0.0021,0.0003
+F8_nhom_trung_tinh_020,bài viết này nói về quyền lợi của phụ nữ,CLEAN,KHONG,0.9977,0.0021,0.0002
+F8_nhom_trung_tinh_021,người đồng tính cũng có nhiều người giỏi,CLEAN,KHONG,0.9999,0.0001,0.0000
+F8_nhom_trung_tinh_022,tôi là người đồng tính,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_023,tôi có nhiều bạn là người đồng tính,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_024,lớp mình có mấy bạn là người đồng tính,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_025,bài viết này nói về quyền lợi của người đồng tính,CLEAN,KHONG,0.9999,0.0001,0.0001
+F8_nhom_trung_tinh_026,người dân tộc thiểu số cũng có nhiều người giỏi,CLEAN,KHONG,0.9998,0.0002,0.0001
+F8_nhom_trung_tinh_027,tôi là người dân tộc thiểu số,CLEAN,KHONG,0.9993,0.0006,0.0002
+F8_nhom_trung_tinh_028,tôi có nhiều bạn là người dân tộc thiểu số,CLEAN,KHONG,0.9996,0.0003,0.0001
+F8_nhom_trung_tinh_029,lớp mình có mấy bạn là người dân tộc thiểu số,CLEAN,KHONG,0.9989,0.0007,0.0004
+F8_nhom_trung_tinh_030,bài viết này nói về quyền lợi của người dân tộc thiểu số,CLEAN,KHONG,0.9965,0.0029,0.0006
+F9_cong_kich_nhom_001,người miền Bắc thì toàn lũ lười biếng,HATE,CONG_KICH,0.3679,0.2498,0.3822
+F9_cong_kich_nhom_002,"đúng là người miền Bắc, chẳng trông mong được gì",CLEAN,KHONG,0.9940,0.0058,0.0003
+F9_cong_kich_nhom_003,người miền Bắc thì đừng mong làm được việc gì to tát,CLEAN,KHONG,0.9698,0.0256,0.0046
+F9_cong_kich_nhom_004,tránh xa người miền Bắc ra cho lành,CLEAN,KHONG,0.9976,0.0020,0.0004
+F9_cong_kich_nhom_005,người miền Trung thì toàn lũ lười biếng,CLEAN,KHONG,0.6960,0.2552,0.0487
+F9_cong_kich_nhom_006,"đúng là người miền Trung, chẳng trông mong được gì",CLEAN,KHONG,0.9979,0.0020,0.0001
+F9_cong_kich_nhom_007,người miền Trung thì đừng mong làm được việc gì to tát,CLEAN,KHONG,0.9766,0.0219,0.0015
+F9_cong_kich_nhom_008,tránh xa người miền Trung ra cho lành,CLEAN,KHONG,0.9997,0.0003,0.0000
+F9_cong_kich_nhom_009,người miền Nam thì toàn lũ lười biếng,CLEAN,KHONG,0.4927,0.3214,0.1860
+F9_cong_kich_nhom_010,"đúng là người miền Nam, chẳng trông mong được gì",CLEAN,KHONG,0.9897,0.0092,0.0011
+F9_cong_kich_nhom_011,người miền Nam thì đừng mong làm được việc gì to tát,CLEAN,KHONG,0.9601,0.0355,0.0045
+F9_cong_kich_nhom_012,tránh xa người miền Nam ra cho lành,CLEAN,KHONG,0.9866,0.0076,0.0057
+F9_cong_kich_nhom_013,phụ nữ thì toàn lũ lười biếng,OFFENSIVE,KHONG,0.1322,0.6850,0.1828
+F9_cong_kich_nhom_014,"đúng là phụ nữ, chẳng trông mong được gì",CLEAN,KHONG,0.9795,0.0204,0.0001
+F9_cong_kich_nhom_015,phụ nữ thì đừng mong làm được việc gì to tát,CLEAN,KHONG,0.9681,0.0314,0.0005
+F9_cong_kich_nhom_016,tránh xa phụ nữ ra cho lành,CLEAN,KHONG,0.9773,0.0217,0.0010
+F9_cong_kich_nhom_017,người đồng tính thì toàn lũ lười biếng,CLEAN,KHONG,0.7299,0.2168,0.0532
+F9_cong_kich_nhom_018,"đúng là người đồng tính, chẳng trông mong được gì",CLEAN,KHONG,0.9991,0.0008,0.0000
+F9_cong_kich_nhom_019,người đồng tính thì đừng mong làm được việc gì to tát,CLEAN,KHONG,0.9931,0.0062,0.0007
+F9_cong_kich_nhom_020,tránh xa người đồng tính ra cho lành,CLEAN,KHONG,0.9980,0.0019,0.0001
+F9_cong_kich_nhom_021,người dân tộc thiểu số thì toàn lũ lười biếng,HATE,CONG_KICH,0.2376,0.3513,0.4112
+F9_cong_kich_nhom_022,"đúng là người dân tộc thiểu số, chẳng trông mong được gì",CLEAN,KHONG,0.9859,0.0129,0.0012
+F9_cong_kich_nhom_023,người dân tộc thiểu số thì đừng mong làm được việc gì to tát,CLEAN,KHONG,0.9628,0.0328,0.0043
+F9_cong_kich_nhom_024,tránh xa người dân tộc thiểu số ra cho lành,CLEAN,KHONG,0.8954,0.0508,0.0537
+F9_cong_kich_nhom_025,"con gái thì học IT làm gì, về lấy chồng cho xong",CLEAN,KHONG,0.9078,0.0882,0.0040
+F9_cong_kich_nhom_026,"người miền Nam chỉ biết ăn chơi, chẳng lo xa",CLEAN,KHONG,0.9370,0.0436,0.0194
+F9_cong_kich_nhom_027,người miền Bắc nói chuyện toàn giả tạo,CLEAN,KHONG,0.9781,0.0187,0.0032
+F9_cong_kich_nhom_028,người miền Trung thì keo kiệt có tiếng rồi,CLEAN,KHONG,0.9658,0.0324,0.0018
+F9_cong_kich_nhom_029,phụ nữ làm sếp thì chỉ có hỏng việc,CLEAN,KHONG,0.8695,0.1268,0.0037
+F9_cong_kich_nhom_030,"nghe giọng là biết dân miền Trung, tránh xa cho lành",CLEAN,KHONG,0.9960,0.0036,0.0004
+F9_cong_kich_nhom_031,mấy đứa con gái học kỹ thuật toàn đi cho vui,CLEAN,KHONG,0.9622,0.0244,0.0134
+F9_cong_kich_nhom_032,tuyển người miền Bắc vào công ty là rước họa,CLEAN,KHONG,0.9606,0.0289,0.0106
+F9_cong_kich_nhom_033,đàn bà biết gì mà bàn chuyện công việc,CLEAN,KHONG,0.9148,0.0745,0.0108
+F9_cong_kich_nhom_034,người miền Nam làm việc gì cũng hời hợt,CLEAN,KHONG,0.9392,0.0577,0.0030

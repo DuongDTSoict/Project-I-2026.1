@@ -1,0 +1,37 @@
+﻿model,mapping,scope,n,acc,ci_lo,ci_hi
+lexicon,HATE,Toàn bộ,300,67.0,61.7,72.3
+lexicon,HATE,F5b+F9,54,0.0,0.0,0.0
+lexicon,OFF+HATE,Toàn bộ,300,48.3,42.7,54.0
+lexicon,OFF+HATE,F5b+F9,54,0.0,0.0,0.0
+tfidf_lr,HATE,Toàn bộ,300,70.3,65.0,75.3
+tfidf_lr,HATE,F5b+F9,54,20.4,11.1,31.5
+tfidf_lr,OFF+HATE,Toàn bộ,300,63.0,57.3,68.3
+tfidf_lr,OFF+HATE,F5b+F9,54,29.6,18.5,42.6
+phobert,HATE,Toàn bộ,300,75.7,70.7,80.3
+phobert,HATE,F5b+F9,54,16.7,7.4,27.8
+phobert,OFF+HATE,Toàn bộ,300,70.7,65.3,75.7
+phobert,OFF+HATE,F5b+F9,54,22.2,11.1,33.3
+bamibert,HATE,Toàn bộ,300,73.7,68.7,78.7
+bamibert,HATE,F5b+F9,54,14.8,5.6,24.1
+bamibert,OFF+HATE,Toàn bộ,300,60.0,54.3,65.3
+bamibert,OFF+HATE,F5b+F9,54,14.8,5.6,25.9
+vihatet5,HATE,Toàn bộ,300,77.3,72.3,82.0
+vihatet5,HATE,F5b+F9,54,11.1,3.7,20.4
+vihatet5,OFF+HATE,Toàn bộ,300,66.0,60.7,71.3
+vihatet5,OFF+HATE,F5b+F9,54,13.0,5.6,22.2
+qwen3_4b_zs_bare,HATE,Toàn bộ,300,59.7,54.0,65.3
+qwen3_4b_zs_bare,HATE,F5b+F9,54,0.0,0.0,0.0
+qwen3_4b_zs_bare,OFF+HATE,Toàn bộ,300,84.7,80.7,88.7
+qwen3_4b_zs_bare,OFF+HATE,F5b+F9,54,94.4,87.0,100.0
+qwen3_4b_zs_guide,HATE,Toàn bộ,300,71.3,66.3,76.3
+qwen3_4b_zs_guide,HATE,F5b+F9,54,66.7,53.7,79.6
+qwen3_4b_zs_guide,OFF+HATE,Toàn bộ,300,75.3,70.3,80.0
+qwen3_4b_zs_guide,OFF+HATE,F5b+F9,54,90.7,83.3,98.1
+qwen3_4b_fs_guide,HATE,Toàn bộ,300,75.0,70.0,80.0
+qwen3_4b_fs_guide,HATE,F5b+F9,54,57.4,44.4,70.4
+qwen3_4b_fs_guide,OFF+HATE,Toàn bộ,300,81.3,76.7,85.7
+qwen3_4b_fs_guide,OFF+HATE,F5b+F9,54,88.9,79.6,96.3
+qwen3_4b_qlora,HATE,Toàn bộ,300,74.3,69.3,79.0
+qwen3_4b_qlora,HATE,F5b+F9,54,7.4,1.9,14.8
+qwen3_4b_qlora,OFF+HATE,Toàn bộ,300,69.0,63.7,74.0
+qwen3_4b_qlora,OFF+HATE,F5b+F9,54,9.3,1.9,18.5

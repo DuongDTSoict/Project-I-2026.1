@@ -1,0 +1,37 @@
+\chapter{Kết luận và hướng phát triển}
+\label{chap:conclusion}
+
+\section{Kết quả đạt được}
+Đề tài xây dựng một bộ kiểm thử hành vi 300 câu, 9 nhóm chức năng cho HSD tiếng Việt. Mỗi câu mang hai nhãn kỳ vọng (theo ViHSD và theo ý định), kèm 71 nhóm cặp phản thực. Bộ kiểm thử được dùng để đánh giá 6 mô hình (9 cấu hình). Trả lời các câu hỏi nghiên cứu:
+\begin{itemize}
+  \item \textbf{RQ1:} Không. Các mô hình có macro-F1 ViHSD chỉ cách nhau 2,5 điểm nhưng hành vi trên từng nhóm khác hẳn nhau. Mọi mô hình học từ ViHSD đều bỏ sót phần lớn câu công kích không có từ đánh dấu (F5b, F9 dưới 30\%) và xử lý kém phủ định (F6).
+  \item \textbf{RQ2:} Mức phụ thuộc vào từ tục khác nhau giữa các mô hình và có thể theo chiều bất ngờ. TF-IDF lật nhãn ở 48\% cặp F4$\leftrightarrow$F5a. PhoBERT lật nhãn ở 77\% cặp tự chửi (F2; 42\% khi fine-tune 6 epoch, dao động lớn giữa các seed) theo hướng ngược: thêm ``vãi'' khiến câu được gán CLEAN, phản ánh đúng tương quan bề mặt trong dữ liệu ViHSD.
+  \item \textbf{RQ3:} Phần lớn lỗi ở F1--F3 là \emph{đúng theo định nghĩa ViHSD} (gán OFFENSIVE) nhưng sai theo mục đích kiểm duyệt. ViHateT5 có hành vi ổn định nhất trong nhóm học từ ViHSD nhưng vẫn không bắt được công kích ẩn.
+  \item \textbf{RQ4:} Học tắt đến từ dữ liệu. Qwen3-4B chưa fine-tune nhận ra 94,4\% câu F5b+F9, nhưng sau QLoRA trên ViHSD chỉ còn 9,3\% ($p<0{,}001$), trong khi macro-F1 ViHSD tăng từ 35,5 lên 66,3.
+\end{itemize}
+Thông điệp cho người triển khai: macro-F1 trên ViHSD không đủ để chọn mô hình kiểm duyệt, và fine-tune trên ViHSD có thể làm mất những khả năng mà mô hình nền vốn có.
+
+\section{Hạn chế}
+\begin{itemize}
+  \item Bộ kiểm thử có quy mô nhỏ, phần lớn sinh từ template, nên không phản ánh hết phân phối bình luận thật.
+  \item Nhãn kỳ vọng do tác giả gán, \textbf{chưa có người gán nhãn độc lập kiểm định} và chưa đo độ đồng thuận. Nhãn \texttt{expected\_intent} vì vậy vẫn mang tính chủ quan.
+  \item Nhãn \texttt{expected\_vihsd} dựa trên thống kê so khớp chuỗi trên ViHSD. Ngưỡng 50\% và 10 điểm là lựa chọn của tác giả, và một số từ như \ex{như hạch} có quá ít mẫu.
+  \item Chỉ xét một số nhóm danh tính và chỉ xét văn bản thuần.
+  \item Mỗi nhóm chỉ có 12--45 câu nên khoảng tin cậy rộng (khoảng $\pm$10--15 điểm); các so sánh nhỏ giữa encoder không có ý nghĩa thống kê.
+  \item F1 ViHSD của ba chế độ prompt Qwen3-4B được chấm trên mẫu phân tầng 2.000 câu; Qwen3-4B + QLoRA chỉ chạy 1 seed.
+  \item Kết quả của LLM phụ thuộc phiên bản model và cách đọc nhãn (xác suất token đầu tiên).
+\end{itemize}
+
+\section{Vấn đề đạo đức}
+\begin{itemize}
+  \item Bộ kiểm thử chứa câu xúc phạm và miệt thị nhóm người (nhóm F9). Bộ câu chỉ dùng cho nghiên cứu và không phát hành đại trà.
+  \item Bộ kiểm thử dùng để chẩn đoán mô hình. Không nên tối ưu mô hình chỉ để vượt qua bộ kiểm thử mà bỏ qua hành vi trên dữ liệu thật.
+\end{itemize}
+
+\section{Hướng phát triển}
+\begin{itemize}
+  \item \textbf{Mở rộng bộ kiểm thử:} thêm các nhóm lách luật (\ex{đ.m}, \ex{n g u}), mỉa mai, câu trộn Anh--Việt, kỳ thị vùng miền.
+  \item \textbf{Giảm học tắt:} augmentation phản thực, hoặc che từ tục khi huấn luyện; đo đánh đổi với F1 trên ViHSD.
+  \item \textbf{Trần hiệu năng của con người:} gán lại một mẫu của ViHSD để ước lượng F1 của người so với nhãn gốc, vì $\kappa$ chỉ khoảng 0,52.
+  \item Các hướng trên có thể phát triển thành Project II hoặc đồ án tốt nghiệp.
+\end{itemize}

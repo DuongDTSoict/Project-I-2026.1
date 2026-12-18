@@ -1,0 +1,44 @@
+% ---------------- TRANG BÌA ----------------
+% Logo: đặt file figures/logo-hust.png (nếu không có, bìa vẫn biên dịch được).
+\begin{titlepage}
+\thispagestyle{empty}
+\setstretch{1.2}
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=1.6pt]
+    ([xshift=2.5cm,yshift=-2cm]current page.north west) rectangle
+    ([xshift=-1.5cm,yshift=2cm]current page.south east);
+  \draw[line width=0.5pt]
+    ([xshift=2.65cm,yshift=-2.15cm]current page.north west) rectangle
+    ([xshift=-1.65cm,yshift=2.15cm]current page.south east);
+\end{tikzpicture}
+\begin{center}
+  {\large\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[2pt]
+  {\large\bfseries TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}\\[2pt]
+  \rule{6cm}{0.6pt}\\[1.2cm]
+
+  \IfFileExists{figures/logo-hust.png}{%
+    \includegraphics[height=3.2cm]{figures/logo-hust.png}%
+  }{%
+    \fbox{\parbox[c][3cm][c]{2.6cm}{\centering\small logo HUST}}%
+  }\\[1.2cm]
+
+  {\Large\bfseries BÁO CÁO PROJECT I}\\[4pt]
+  {\large Mã học phần: IT3150}\\[1.4cm]
+
+  {\large\bfseries ĐỀ TÀI}\\[6pt]
+  {\LARGE\bfseries \MakeUppercase{\tendetai}}\\[2cm]
+\end{center}
+
+\hspace*{2.2cm}%
+\begin{tabular}{@{}ll@{}}
+  \textbf{Giảng viên hướng dẫn:} & \gvhd \\[4pt]
+  \textbf{Sinh viên thực hiện:}  & \tensv \\[4pt]
+  \textbf{MSSV:}                 & \mssv \\[4pt]
+  \textbf{Lớp:}                  & \lop \\
+\end{tabular}
+
+\vfill
+\begin{center}
+  {\large \thoigian}
+\end{center}
+\end{titlepage}

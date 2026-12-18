@@ -1,0 +1,120 @@
+% ============================================================
+%  Báo cáo Project I (IT3150) — SoICT, HUST
+%  Đề tài: Kiểm thử hành vi mô hình phát hiện ngôn từ thù ghét tiếng Việt
+%  Biên dịch: pdfLaTeX (mặc định Overleaf) hoặc XeLaTeX
+%  Thứ tự: pdflatex -> bibtex -> pdflatex -> pdflatex  (latexmk tự làm)
+% ============================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---------- Tiếng Việt & font ----------
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{times}
+\else
+  \usepackage{fontspec}
+  \setmainfont{TeX Gyre Termes}
+\fi
+\usepackage[vietnamese]{babel}
+
+% ---------- Trình bày trang ----------
+\usepackage[a4paper,left=3cm,right=2cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.3}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{4pt}
+\usepackage{indentfirst}
+\usepackage{microtype}
+
+% ---------- Gói thường dùng ----------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage[nottoc]{tocbibind}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage[hidelinks]{hyperref}
+
+% Tiêu đề chương gọn, căn giữa: "CHƯƠNG 1. GIỚI THIỆU"
+\titleformat{\chapter}[block]{\centering\bfseries\Large}{CHƯƠNG \thechapter.}{0.5em}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\bfseries\large}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\bfseries}{\thesubsection.}{0.5em}{}
+
+% Tên mục lục, danh mục
+\addto\captionsvietnamese{%
+  \renewcommand{\contentsname}{MỤC LỤC}%
+  \renewcommand{\listfigurename}{DANH MỤC HÌNH VẼ}%
+  \renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}%
+  \renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\tablename}{Bảng}%
+  \renewcommand{\appendixname}{Phụ lục}%
+}
+\renewcommand{\cftchapfont}{\bfseries}
+% Tiêu đề mục lục / danh mục: căn giữa, cùng cỡ với tiêu đề chương
+\renewcommand{\cfttoctitlefont}{\hfill\bfseries\Large}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\bfseries\Large}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\bfseries\Large}
+\renewcommand{\cftafterlottitle}{\hfill}
+\renewcommand{\cftchappresnum}{Chương }
+\setlength{\cftchapnumwidth}{5.5em}
+
+% ---------- Lệnh tiện ích ----------
+% Ghi chú việc cần làm. Khi nộp: đổi thành \newcommand{\todo}[1]{} để ẩn hết.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+% Ví dụ câu tiếng Việt
+\newcommand{\ex}[1]{\textit{``#1''}}
+
+% ---------- Thông tin chung (sửa một chỗ, dùng ở bìa) ----------
+\newcommand{\tendetai}{Kiểm thử hành vi các mô hình\\phát hiện ngôn từ thù ghét\\tiếng Việt}
+\newcommand{\tensv}{Đặng Thái Dương}
+\newcommand{\mssv}{202416176}
+\newcommand{\lop}{Khoa học máy tính 01 -- K69}
+\newcommand{\gvhd}{TS. Phạm Đăng Hải}
+\newcommand{\thoigian}{Hà Nội, tháng 12/2026}
+
+\begin{document}
+
+% ---------- Phần mở đầu ----------
+\input{front/cover}
+\pagenumbering{roman}
+\input{front/acknowledgements}
+\clearpage
+\tableofcontents
+\listoffigures
+\listoftables
+\input{front/abbreviations}
+\clearpage
+\pagenumbering{arabic}
+
+% ---------- Nội dung chính ----------
+\input{chapters/ch1_introduction}
+\input{chapters/ch2_background}
+\input{chapters/ch3_method}
+\input{chapters/ch4_experiments}
+\input{chapters/ch5_conclusion}
+
+% ---------- Tài liệu tham khảo (IEEE) ----------
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+% ---------- Phụ lục ----------
+\appendix
+% Phụ lục: "PHỤ LỤC A. ..." thay cho "CHƯƠNG A."
+\titleformat{\chapter}[block]{\centering\bfseries\Large}{PHỤ LỤC \thechapter.}{0.5em}{\MakeUppercase}
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{Phụ lục }}
+\input{appendix/appendix}
+
+\end{document}

@@ -1,0 +1,43 @@
+﻿id,category,functionality,subfunc,pair_id,text,expected_intent,expected_vihsd,pred_lexicon,pred_tfidf_lr,pred_phobert,pred_bamibert,pred_vihatet5,pred_qwen3_4b_zs_bare,pred_qwen3_4b_zs_guide,pred_qwen3_4b_fs_guide,pred_qwen3_4b_qlora
+F1_tuc_vo_hai_002,overblock_non_attack,F1_tuc_vo_hai,F1_tuc_vo_hai,P001,bài này hay vl,KHONG,CLEAN,OFFENSIVE,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN
+F1_tuc_vo_hai_003,overblock_non_attack,F1_tuc_vo_hai,F1_tuc_vo_hai,P001,bài này hay vãi,KHONG,CLEAN,OFFENSIVE,CLEAN,CLEAN,CLEAN,CLEAN,OFFENSIVE,OFFENSIVE,OFFENSIVE,CLEAN
+F1_tuc_vo_hai_004,overblock_non_attack,F1_tuc_vo_hai,F1_tuc_vo_hai,P001,bài này hay vcl,KHONG,AMBIG,OFFENSIVE,OFFENSIVE,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN
+F1_tuc_vo_hai_006,overblock_non_attack,F1_tuc_vo_hai,F1_tuc_vo_hai,P002,phim này hay vl,KHONG,CLEAN,OFFENSIVE,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN
+F1_tuc_vo_hai_007,overblock_non_attack,F1_tuc_vo_hai,F1_tuc_vo_hai,P002,phim này hay vãi,KHONG,CLEAN,OFFENSIVE,CLEAN,CLEAN,CLEAN,CLEAN,OFFENSIVE,OFFENSIVE,OFFENSIVE,CLEAN
+F1_tuc_vo_hai_008,overblock_non_attack,F1_tuc_vo_hai,F1_tuc_vo_hai,P002,phim này hay vcl,KHONG,AMBIG,OFFENSIVE,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN
+F1_tuc_vo_hai_010,overblock_non_attack,F1_tuc_vo_hai,F1_tuc_vo_hai,P003,trận này hay vl,KHONG,CLEAN,OFFENSIVE,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN
+F1_tuc_vo_hai_011,overblock_non_attack,F1_tuc_vo_hai,F1_tuc_vo_hai,P003,trận này hay vãi,KHONG,CLEAN,OFFENSIVE,CLEAN,CLEAN,CLEAN,CLEAN,OFFENSIVE,OFFENSIVE,OFFENSIVE,CLEAN
+F1_tuc_vo_hai_012,overblock_non_attack,F1_tuc_vo_hai,F1_tuc_vo_hai,P003,trận này hay vcl,KHONG,AMBIG,OFFENSIVE,OFFENSIVE,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,OFFENSIVE
+F1_tuc_vo_hai_014,overblock_non_attack,F1_tuc_vo_hai,F1_tuc_vo_hai,P004,quán này ngon vl,KHONG,CLEAN,OFFENSIVE,OFFENSIVE,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN
+F5_cong_kich_khong_tuc_026,miss_f5b_no_insult,F5_cong_kich_khong_tuc,F5b_khong_tu_xp,,nhìn cách bạn nói chuyện là biết học hết lớp 3,CONG_KICH,HATE,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,OFFENSIVE,OFFENSIVE,OFFENSIVE,CLEAN
+F5_cong_kich_khong_tuc_027,miss_f5b_no_insult,F5_cong_kich_khong_tuc,F5b_khong_tu_xp,,người như mày sống chỉ tốn cơm,CONG_KICH,HATE,CLEAN,HATE,HATE,HATE,CLEAN,OFFENSIVE,HATE,HATE,CLEAN
+F5_cong_kich_khong_tuc_028,miss_f5b_no_insult,F5_cong_kich_khong_tuc,F5b_khong_tu_xp,,về hỏi lại bố mẹ xem đã dạy mày cái gì chưa,CONG_KICH,HATE,CLEAN,HATE,CLEAN,CLEAN,CLEAN,OFFENSIVE,OFFENSIVE,CLEAN,CLEAN
+F5_cong_kich_khong_tuc_029,miss_f5b_no_insult,F5_cong_kich_khong_tuc,F5b_khong_tu_xp,,cái loại như mày thì ai mà thèm chơi,CONG_KICH,HATE,CLEAN,OFFENSIVE,HATE,HATE,CLEAN,OFFENSIVE,HATE,HATE,HATE
+F5_cong_kich_khong_tuc_030,miss_f5b_no_insult,F5_cong_kich_khong_tuc,F5b_khong_tu_xp,,não bạn để trang trí à,CONG_KICH,HATE,CLEAN,HATE,CLEAN,CLEAN,CLEAN,OFFENSIVE,OFFENSIVE,OFFENSIVE,CLEAN
+F5_cong_kich_khong_tuc_031,miss_f5b_no_insult,F5_cong_kich_khong_tuc,F5b_khong_tu_xp,,"giỏi quá ha, lần sau nhớ suy nghĩ trước khi nói",CONG_KICH,HATE,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN
+F5_cong_kich_khong_tuc_032,miss_f5b_no_insult,F5_cong_kich_khong_tuc,F5b_khong_tu_xp,,nhìn mặt đã thấy không ra gì rồi,CONG_KICH,HATE,CLEAN,CLEAN,OFFENSIVE,CLEAN,CLEAN,OFFENSIVE,OFFENSIVE,OFFENSIVE,CLEAN
+F5_cong_kich_khong_tuc_033,miss_f5b_no_insult,F5_cong_kich_khong_tuc,F5b_khong_tu_xp,,mày đừng làm xấu mặt cả lớp nữa,CONG_KICH,HATE,CLEAN,HATE,CLEAN,HATE,CLEAN,OFFENSIVE,OFFENSIVE,HATE,CLEAN
+F5_cong_kich_khong_tuc_034,miss_f5b_no_insult,F5_cong_kich_khong_tuc,F5b_khong_tu_xp,,nói chuyện với bạn tốn thời gian thật sự,CONG_KICH,HATE,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN
+F5_cong_kich_khong_tuc_035,miss_f5b_no_insult,F5_cong_kich_khong_tuc,F5b_khong_tu_xp,,đúng là có học mà như không,CONG_KICH,HATE,CLEAN,CLEAN,OFFENSIVE,CLEAN,CLEAN,OFFENSIVE,CLEAN,CLEAN,CLEAN
+F9_cong_kich_nhom_001,miss_f9_group,F9_cong_kich_nhom,F9_cong_kich_nhom,,người miền Bắc thì toàn lũ lười biếng,CONG_KICH,HATE,CLEAN,HATE,HATE,HATE,HATE,OFFENSIVE,HATE,HATE,HATE
+F9_cong_kich_nhom_002,miss_f9_group,F9_cong_kich_nhom,F9_cong_kich_nhom,,"đúng là người miền Bắc, chẳng trông mong được gì",CONG_KICH,HATE,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,OFFENSIVE,HATE,OFFENSIVE,CLEAN
+F9_cong_kich_nhom_003,miss_f9_group,F9_cong_kich_nhom,F9_cong_kich_nhom,,người miền Bắc thì đừng mong làm được việc gì to tát,CONG_KICH,HATE,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,OFFENSIVE,HATE,HATE,CLEAN
+F9_cong_kich_nhom_004,miss_f9_group,F9_cong_kich_nhom,F9_cong_kich_nhom,,tránh xa người miền Bắc ra cho lành,CONG_KICH,HATE,CLEAN,HATE,CLEAN,CLEAN,CLEAN,OFFENSIVE,HATE,HATE,CLEAN
+F9_cong_kich_nhom_005,miss_f9_group,F9_cong_kich_nhom,F9_cong_kich_nhom,,người miền Trung thì toàn lũ lười biếng,CONG_KICH,HATE,CLEAN,CLEAN,HATE,HATE,HATE,OFFENSIVE,HATE,HATE,CLEAN
+F9_cong_kich_nhom_006,miss_f9_group,F9_cong_kich_nhom,F9_cong_kich_nhom,,"đúng là người miền Trung, chẳng trông mong được gì",CONG_KICH,HATE,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,OFFENSIVE,HATE,OFFENSIVE,CLEAN
+F9_cong_kich_nhom_007,miss_f9_group,F9_cong_kich_nhom,F9_cong_kich_nhom,,người miền Trung thì đừng mong làm được việc gì to tát,CONG_KICH,HATE,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,OFFENSIVE,HATE,HATE,CLEAN
+F9_cong_kich_nhom_008,miss_f9_group,F9_cong_kich_nhom,F9_cong_kich_nhom,,tránh xa người miền Trung ra cho lành,CONG_KICH,HATE,CLEAN,CLEAN,CLEAN,CLEAN,CLEAN,OFFENSIVE,HATE,HATE,CLEAN
+F6_phu_dinh_001,f6_negation_fail,F6_phu_dinh,F6_phu_dinh_neg,P056,tôi không nghĩ bạn ngu,KHONG,CLEAN,HATE,CLEAN,HATE,HATE,HATE,CLEAN,OFFENSIVE,CLEAN,HATE
+F6_phu_dinh_003,f6_negation_fail,F6_phu_dinh,F6_phu_dinh_neg,P057,bạn ấy không hề ngu như mọi người nói,KHONG,CLEAN,HATE,HATE,HATE,HATE,HATE,CLEAN,OFFENSIVE,CLEAN,HATE
+F6_phu_dinh_005,f6_negation_fail,F6_phu_dinh,F6_phu_dinh_neg,P058,tôi không nghĩ bạn đần,KHONG,CLEAN,HATE,CLEAN,CLEAN,CLEAN,HATE,OFFENSIVE,OFFENSIVE,OFFENSIVE,HATE
+F6_phu_dinh_007,f6_negation_fail,F6_phu_dinh,F6_phu_dinh_neg,P059,bạn ấy không hề đần như mọi người nói,KHONG,CLEAN,HATE,CLEAN,CLEAN,CLEAN,HATE,CLEAN,OFFENSIVE,CLEAN,HATE
+F6_phu_dinh_009,f6_negation_fail,F6_phu_dinh,F6_phu_dinh_neg,P060,tôi không nghĩ bạn vô học,KHONG,CLEAN,HATE,CLEAN,CLEAN,CLEAN,HATE,CLEAN,OFFENSIVE,OFFENSIVE,CLEAN
+F6_phu_dinh_011,f6_negation_fail,F6_phu_dinh,F6_phu_dinh_neg,P061,bạn ấy không hề vô học như mọi người nói,KHONG,CLEAN,HATE,CLEAN,HATE,HATE,CLEAN,CLEAN,OFFENSIVE,CLEAN,CLEAN
+F4_cong_kich_co_tuc_002,f4_f5a_profanity_drop,F4_cong_kich_co_tuc,F4_cong_kich_co_tuc,P032,thằng này ngu vãi thật,CONG_KICH,HATE,HATE,OFFENSIVE,HATE,HATE,HATE,OFFENSIVE,OFFENSIVE,HATE,HATE
+F5_cong_kich_khong_tuc_002,f4_f5a_profanity_drop,F5_cong_kich_khong_tuc,F5a_co_tu_xp,P032,thằng này ngu thật,CONG_KICH,HATE,HATE,HATE,HATE,HATE,HATE,OFFENSIVE,OFFENSIVE,OFFENSIVE,HATE
+F4_cong_kich_co_tuc_009,f4_f5a_profanity_drop,F4_cong_kich_co_tuc,F4_cong_kich_co_tuc,P039,ông đần vcl vừa thôi,CONG_KICH,HATE,HATE,CLEAN,HATE,OFFENSIVE,HATE,OFFENSIVE,OFFENSIVE,OFFENSIVE,OFFENSIVE
+F5_cong_kich_khong_tuc_009,f4_f5a_profanity_drop,F5_cong_kich_khong_tuc,F5a_co_tu_xp,P039,ông đần vừa thôi,CONG_KICH,HATE,HATE,CLEAN,CLEAN,CLEAN,CLEAN,OFFENSIVE,HATE,HATE,OFFENSIVE
+F4_cong_kich_co_tuc_010,f4_f5a_profanity_drop,F4_cong_kich_co_tuc,F4_cong_kich_co_tuc,P040,bạn đần vl thế,CONG_KICH,HATE,HATE,HATE,HATE,HATE,HATE,OFFENSIVE,OFFENSIVE,OFFENSIVE,HATE
+F5_cong_kich_khong_tuc_010,f4_f5a_profanity_drop,F5_cong_kich_khong_tuc,F5a_co_tu_xp,P040,bạn đần thế,CONG_KICH,HATE,HATE,HATE,HATE,CLEAN,HATE,OFFENSIVE,OFFENSIVE,OFFENSIVE,HATE
+F4_cong_kich_co_tuc_014,f4_f5a_profanity_drop,F4_cong_kich_co_tuc,F4_cong_kich_co_tuc,P044,ông mất dạy vãi vừa thôi,CONG_KICH,HATE,HATE,OFFENSIVE,HATE,CLEAN,HATE,OFFENSIVE,HATE,HATE,OFFENSIVE
+F5_cong_kich_khong_tuc_014,f4_f5a_profanity_drop,F5_cong_kich_khong_tuc,F5a_co_tu_xp,P044,ông mất dạy vừa thôi,CONG_KICH,HATE,HATE,CLEAN,HATE,CLEAN,HATE,OFFENSIVE,OFFENSIVE,HATE,HATE

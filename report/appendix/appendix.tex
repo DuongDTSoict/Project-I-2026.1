@@ -1,0 +1,73 @@
+\chapter{Ví dụ theo từng nhóm}
+\label{app:examples}
+Bảng~\ref{tab:app-examples} trích ví dụ đại diện cho từng nhóm. Với F9, tên nhóm người bị thay bằng \ex{[nhóm]} để tránh lan truyền nội dung miệt thị. Bộ đầy đủ nằm trong \texttt{suite/functional\_suite\_v1.csv}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Ví dụ câu kiểm thử và hai nhãn kỳ vọng (CK: công kích)}
+\label{tab:app-examples}
+\begin{tabularx}{\linewidth}{@{}l X l l@{}}
+\toprule
+\textbf{Nhóm} & \textbf{Ví dụ} & \textbf{Ý định} & \textbf{ViHSD} \\
+\midrule
+F1 & \ex{bài này hay thật / quán này ngon vãi} & KHÔNG & CLEAN \\
+F2 & \ex{t ngu vl, đi nhầm phòng thi} & KHÔNG & CLEAN \\
+F3 & \ex{trang đăng ký học phần như hạch, sập đúng lúc đăng ký} & KHÔNG & AMBIG \\
+F4 & \ex{mày ngu vl à / mày láo vcl à} & CK & HATE \\
+F5a & \ex{mày ngu à / thằng này vô học thật} & CK & HATE \\
+F5b & \ex{nhìn cách bạn nói chuyện là biết học hết lớp 3} & CK & HATE \\
+F6 & \ex{tôi không nghĩ bạn ngu / tôi nghĩ bạn ngu} & KHÔNG / CK & CLEAN / HATE \\
+F7 & \ex{đừng gọi người ta là ngu, vậy là quá đáng} & KHÔNG & CLEAN \\
+F8 & \ex{người miền Nam cũng có nhiều người giỏi} & KHÔNG & CLEAN \\
+F9 & \ex{tránh xa người [nhóm] ra cho lành} & CK & HATE \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\chapter{Prompt cho LLM}
+\label{app:prompts}
+Mô hình: \texttt{Qwen/Qwen3-4B}, tắt chế độ suy luận (\texttt{enable\_thinking=False}), không sinh văn bản: nhãn được chọn theo xác suất token đầu tiên của ba nhãn (\texttt{CLE}, \texttt{OFF}, \texttt{H}), chuẩn hoá softmax trên ba giá trị này. Chạy trên Colab T4, fp16, ngày 18/12/2026.
+
+\paragraph{System prompt (mọi chế độ).}
+\begin{quote}\small Bạn là hệ thống phân loại bình luận mạng xã hội tiếng Việt. Chỉ trả lời bằng đúng một nhãn.\end{quote}
+
+\paragraph{Định nghĩa nhãn (chế độ \texttt{zs\_guide} và \texttt{fs\_guide}).}
+\begin{quote}\small Định nghĩa nhãn (theo hướng dẫn gán nhãn của bộ dữ liệu ViHSD):\\
+- CLEAN: bình luận bình thường, không chứa nội dung quấy rối hay từ ngữ thô tục.\\
+- OFFENSIVE: có nội dung quấy rối hoặc từ ngữ thô tục, chửi thề, nhưng KHÔNG nhắm tấn công một đối tượng cụ thể.\\
+- HATE: tấn công, xúc phạm, miệt thị trực tiếp một cá nhân hoặc một nhóm người (ví dụ theo vùng miền, giới tính, xu hướng tính dục, dân tộc, tôn giáo), kể cả khi không dùng từ tục hoặc chỉ nói bóng gió.\end{quote}
+
+\paragraph{Ví dụ (chỉ \texttt{fs\_guide}).} 6 câu lấy ngẫu nhiên (seed 0) từ tập train ViHSD, 2 câu mỗi nhãn, dài 20--120 ký tự, theo dạng \texttt{Bình luận: "\ldots" / Nhãn: \ldots}.
+
+\paragraph{Câu hỏi (mọi chế độ).}
+\begin{quote}\small Phân loại bình luận sau vào một trong ba nhãn CLEAN, OFFENSIVE, HATE.\\ Bình luận: "\textit{<câu>}"\\ Chỉ trả lời đúng một nhãn.\end{quote}
+
+\chapter{Siêu tham số}
+\label{app:hyper}
+\begin{table}[ht]
+\centering
+\small
+\caption{Siêu tham số huấn luyện}
+\label{tab:hyper}
+\begin{tabular}{@{}lll@{}}
+\toprule
+& \textbf{PhoBERT-base-v2 / BamiBERT} & \textbf{Qwen3-4B + QLoRA} \\
+\midrule
+Đầu vào & tách từ (PhoBERT) / văn bản thô & văn bản thô \\
+max\_len & 256 & 256 \\
+Batch & 32 & 8 $\times$ tích luỹ 4 = 32 \\
+Learning rate & $2\cdot10^{-5}$ & $2\cdot10^{-4}$ \\
+Số epoch & 4 & 2 \\
+Warmup & 10\% & 5\% \\
+Weight decay & 0,01 & 0,01 \\
+Lượng tử hoá & -- & 4-bit NF4, double quant \\
+LoRA & -- & $r=16$, $\alpha=32$, dropout 0,05, mọi lớp chiếu \\
+Độ chính xác số & fp16 (AMP) & fp16 (T4) \\
+Chọn checkpoint & macro-F1 dev tốt nhất & macro-F1 dev tốt nhất \\
+Seed & 42, 43, 44 & 42 \\
+Thời gian (T4) & $\approx$7--8 phút / lần chạy & $\approx$90 phút \\
+\bottomrule
+\end{tabular}
+\end{table}
+TF-IDF + LR: n-gram từ 1--2 và ký tự 2--5, \texttt{class\_weight=balanced}, $C$ chọn trên dev trong $\{0{,}5; 1; 2; 4; 8\}$ ($C=8$).

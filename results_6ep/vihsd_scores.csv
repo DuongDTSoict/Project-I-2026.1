@@ -1,0 +1,7 @@
+﻿model,macro_f1,f1_clean,f1_offensive,f1_hate,note
+bamibert_s42,0.6520,0.9369,0.4104,0.6088,"best epoch 6, dev F1 0.6865, Qualcomm-AI-Research/BamiBERT"
+bamibert_s43,0.6599,0.9384,0.4223,0.6191,"best epoch 6, dev F1 0.6695, Qualcomm-AI-Research/BamiBERT"
+bamibert_s44,0.6569,0.9378,0.4166,0.6164,"best epoch 6, dev F1 0.6659, Qualcomm-AI-Research/BamiBERT"
+phobert_s42,0.6649,0.9392,0.4467,0.6087,"best epoch 2, dev F1 0.7029, vinai/phobert-base-v2"
+phobert_s43,0.6656,0.9370,0.4286,0.6311,"best epoch 5, dev F1 0.6988, vinai/phobert-base-v2"
+phobert_s44,0.6758,0.9420,0.4560,0.6293,"best epoch 3, dev F1 0.7115, vinai/phobert-base-v2"

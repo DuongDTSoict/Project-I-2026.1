@@ -1,0 +1,41 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Độ chính xác theo ý định (\%) kèm khoảng tin cậy bootstrap 95\% (10.000 lần lấy mẫu lại). Mô hình 3 seed dùng nhãn đa số}
+\label{tab:ci}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Chỉ HATE = công kích}} & \multicolumn{2}{c}{\textbf{OFF + HATE = công kích}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Mô hình} & \textbf{Toàn bộ (300)} & \textbf{F5b+F9 (54)} & \textbf{Toàn bộ (300)} & \textbf{F5b+F9 (54)} \\
+\midrule
+Từ điển & 67,0 {\scriptsize [61,7; 72,3]} & 0,0 {\scriptsize [0,0; 0,0]} & 48,3 {\scriptsize [42,7; 54,0]} & 0,0 {\scriptsize [0,0; 0,0]} \\
+TF-IDF + LR & 70,3 {\scriptsize [65,0; 75,3]} & 20,4 {\scriptsize [11,1; 31,5]} & 63,0 {\scriptsize [57,3; 68,3]} & 29,6 {\scriptsize [18,5; 42,6]} \\
+PhoBERT & 75,7 {\scriptsize [70,7; 80,3]} & 16,7 {\scriptsize [7,4; 27,8]} & 70,7 {\scriptsize [65,3; 75,7]} & 22,2 {\scriptsize [11,1; 33,3]} \\
+BamiBERT & 73,7 {\scriptsize [68,7; 78,7]} & 14,8 {\scriptsize [5,6; 24,1]} & 60,0 {\scriptsize [54,3; 65,3]} & 14,8 {\scriptsize [5,6; 25,9]} \\
+ViHateT5 & 77,3 {\scriptsize [72,3; 82,0]} & 11,1 {\scriptsize [3,7; 20,4]} & 66,0 {\scriptsize [60,7; 71,3]} & 13,0 {\scriptsize [5,6; 22,2]} \\
+Qwen (ZS) & 59,7 {\scriptsize [54,0; 65,3]} & 0,0 {\scriptsize [0,0; 0,0]} & 84,7 {\scriptsize [80,7; 88,7]} & 94,4 {\scriptsize [87,0; 100,0]} \\
+Qwen (ZS+Guide) & 71,3 {\scriptsize [66,3; 76,3]} & 66,7 {\scriptsize [53,7; 79,6]} & 75,3 {\scriptsize [70,3; 80,0]} & 90,7 {\scriptsize [83,3; 98,1]} \\
+Qwen (FS+Guide) & 75,0 {\scriptsize [70,0; 80,0]} & 57,4 {\scriptsize [44,4; 70,4]} & 81,3 {\scriptsize [76,7; 85,7]} & 88,9 {\scriptsize [79,6; 96,3]} \\
+Qwen + QLoRA & 74,3 {\scriptsize [69,3; 79,0]} & 7,4 {\scriptsize [1,9; 14,8]} & 69,0 {\scriptsize [63,7; 74,0]} & 9,3 {\scriptsize [1,9; 18,5]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Kiểm định McNemar (chính xác, hai phía) cho các so sánh chính. $n_A$, $n_B$: số câu chỉ mô hình A (hoặc B) đúng}
+\label{tab:mcnemar}
+\begin{tabular}{@{}llllcccc@{}}
+\toprule
+\textbf{A} & \textbf{B} & \textbf{Ánh xạ} & \textbf{Phạm vi} & \textbf{Acc A} & \textbf{Acc B} & $n_A$ / $n_B$ & $p$ \\
+\midrule
+Qwen (ZS) & Qwen + QLoRA & OFF+HATE & F5b+F9 (54) & 94,4 & 9,3 & 46 / 0 & $<$0,001 \\
+Qwen (ZS) & Qwen + QLoRA & OFF+HATE & Toàn bộ (300) & 84,7 & 69,0 & 77 / 30 & $<$0,001 \\
+PhoBERT & BamiBERT & HATE & Toàn bộ (300) & 75,7 & 73,7 & 23 / 17 & 0,430 \\
+PhoBERT & ViHateT5 & HATE & Toàn bộ (300) & 75,7 & 77,3 & 13 / 18 & 0,473 \\
+TF-IDF + LR & PhoBERT & HATE & Toàn bộ (300) & 70,3 & 75,7 & 28 / 44 & 0,076 \\
+\bottomrule
+\end{tabular}
+\end{table}

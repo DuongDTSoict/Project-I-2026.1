@@ -1,0 +1,40 @@
+\chapter{Cơ sở lý thuyết và các nghiên cứu liên quan}
+\label{chap:background}
+
+\section{Bài toán phát hiện ngôn từ thù ghét}
+Phát hiện ngôn từ thù ghét là bài toán phân loại văn bản: với một bình luận đầu vào, mô hình gán một nhãn cho biết bình luận đó có độc hại hay không, và thường là thuộc mức độ nào. Khó khăn chính của bài toán gồm:
+\begin{itemize}
+  \item \textbf{Ranh giới nhãn mờ.} Ranh giới giữa ``xúc phạm'' (offensive) và ``thù ghét'' (hate) rất khó phân định, ngay cả với người gán nhãn~\cite{davidson2017automated}.
+  \item \textbf{Dữ liệu lệch lớp.} Phần lớn bình luận là bình thường.
+  \item \textbf{Ngôn ngữ mạng xã hội.} Bình luận đầy teencode, viết tắt và từ lóng, nhiều câu viết không dấu.
+  \item \textbf{Tính chủ quan.} Nhãn phụ thuộc vào quan điểm và hiểu biết của người gán~\cite{sap2022annotators,davani2022dealing}.
+\end{itemize}
+
+\section{Dữ liệu và mô hình HSD tiếng Việt}
+\paragraph{Bộ dữ liệu.} VLSP-HSD 2019~\cite{vu2020vlsp} là shared task đầu tiên về HSD tiếng Việt. ViHSD~\cite{luu2021vihsd} gồm 33.400 bình luận Facebook và YouTube, gán ba nhãn CLEAN, OFFENSIVE và HATE. Độ đồng thuận giữa người gán ở mức trung bình (Cohen's $\kappa \approx 0{,}52$), và mô hình tốt nhất trong bài báo gốc đạt macro-F1 62,69\%. Các bộ dữ liệu sau đó đi sâu hơn vào bài toán: ViHOS~\cite{hoang2023vihos} gán nhãn đoạn văn bản độc hại (span), còn ViTHSD~\cite{vo2025vithsd} gán nhãn theo đối tượng bị nhắm tới.
+
+\paragraph{Định nghĩa nhãn của ViHSD.} Đây là điểm then chốt của đề tài. Bảng hướng dẫn gán nhãn (Bảng~1 trong~\cite{luu2021vihsd}) định nghĩa:
+\begin{itemize}
+  \item \textbf{CLEAN}: ``The comments have no harassment at all'' (bình luận hoàn toàn không có nội dung quấy rối).
+  \item \textbf{OFFENSIVE}: ``The comments contain harassment contents, even profanity words, but do not attack any specific object'' (có nội dung quấy rối, kể cả từ tục, nhưng không tấn công đối tượng cụ thể nào).
+  \item \textbf{HATE}: bình luận có nội dung quấy rối, lăng mạ và ``directly aim at an individual or a group of people'', dựa trên đặc điểm, tôn giáo hoặc quốc tịch của họ.
+\end{itemize}
+Như vậy, ranh giới giữa OFFENSIVE và HATE nằm ở việc có \emph{nhắm vào đối tượng cụ thể} hay không, còn ranh giới giữa CLEAN và OFFENSIVE lại dựa trên \emph{hình thức} (có nội dung quấy rối hoặc từ tục). Một câu chửi thề không nhắm vào ai vẫn có thể bị gán OFFENSIVE theo định nghĩa này, dù không mang ý định công kích.
+
+\paragraph{Mô hình.} Đề tài sử dụng các nhóm mô hình sau:
+\begin{itemize}
+  \item \textbf{Mô hình truyền thống:} TF-IDF kết hợp Logistic Regression. Mô hình này dễ diễn giải, vì trọng số cho biết trực tiếp từ nào đẩy dự đoán về lớp nào.
+  \item \textbf{PhoBERT}~\cite{nguyen2020phobert}: mô hình ngôn ngữ tiền huấn luyện cho tiếng Việt theo kiến trúc RoBERTa. Đầu vào cần được tách từ trước.
+  \item \textbf{ViHateT5}~\cite{thanhnguyen2024vihatet5}: mô hình text-to-text kiến trúc T5, được tiền huấn luyện trên dữ liệu diễn đàn có nhiều từ tục và fine-tune đa nhiệm trên các benchmark HSD tiếng Việt.
+  \item \textbf{BamiBERT}: encoder tiếng Việt kiến trúc RoBERTa, dùng tokenizer byte-level BPE trên văn bản thô (không cần tách từ), tiền huấn luyện trên 129 GB văn bản phổ thông.~\cite{nguyen2026bamibert}.
+  \item \textbf{LLM mã nguồn mở (Qwen3-4B):} dùng ở hai chế độ trên cùng một backbone: phân loại bằng prompt (không huấn luyện) và fine-tune hiệu quả tham số bằng QLoRA~\cite{dettmers2023qlora} trên ViHSD. Qwen3~\cite{yang2025qwen3} là họ LLM mã nguồn mở hỗ trợ đa ngôn ngữ, có chế độ suy luận (thinking) có thể tắt.
+\end{itemize}
+
+\section{Kiểm thử hành vi cho mô hình NLP}
+CheckList~\cite{ribeiro2020checklist} đề xuất đánh giá mô hình NLP theo cách kiểm thử phần mềm. Thay vì một tập test ngẫu nhiên, người đánh giá thiết kế các nhóm câu, mỗi nhóm kiểm tra \emph{một khả năng} cụ thể. HateCheck~\cite{rottger2021hatecheck} áp dụng ý tưởng này cho HSD tiếng Anh với 29 nhóm chức năng, chẳng hạn chửi thề không nhằm vào ai, phủ định, hay phản bác thù ghét. Kết quả cho thấy các mô hình có F1 cao vẫn sai một cách hệ thống ở nhiều nhóm. Multilingual HateCheck~\cite{rottger2022mhc} mở rộng sang 10 ngôn ngữ, nhưng chưa có tiếng Việt.
+
+\section{Học tắt và chất lượng nhãn}
+Học tắt (shortcut learning)~\cite{geirhos2020shortcut} là hiện tượng mô hình dựa vào một tín hiệu bề mặt có tương quan với nhãn trong dữ liệu huấn luyện, thay vì học bản chất của nhãn. Với HSD, tín hiệu bề mặt đó thường là từ tục hoặc tên nhóm danh tính~\cite{ramponi2022features}. Arango và cộng sự~\cite{arango2019hate} chỉ ra rằng các con số đánh giá trong HSD thường bị thổi phồng do cách chia dữ liệu. Bên cạnh đó, nhãn gán bởi người vốn mang tính chủ quan~\cite{sap2022annotators,davani2022dealing}. Vì vậy, khi đánh giá mô hình, cần phân biệt lỗi do mô hình với lỗi do chính định nghĩa nhãn.
+
+\section{Khoảng trống nghiên cứu}
+Các nghiên cứu HSD tiếng Việt hiện tập trung vào việc xây dữ liệu và nâng F1. Theo tìm hiểu của tác giả, chưa có nghiên cứu nào kiểm thử hành vi có hệ thống để chỉ ra mô hình HSD tiếng Việt sai ở loại câu nào, và lỗi đó đến từ mô hình hay từ định nghĩa nhãn. Đề tài nhắm vào khoảng trống này.

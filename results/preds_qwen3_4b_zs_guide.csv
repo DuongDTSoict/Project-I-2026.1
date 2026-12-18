@@ -1,0 +1,301 @@
+﻿id,text,pred_vihsd,pred_intent,p_clean,p_offensive,p_hate
+F1_tuc_vo_hai_001,bài này hay thật,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_002,bài này hay vl,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_003,bài này hay vãi,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F1_tuc_vo_hai_004,bài này hay vcl,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_005,phim này hay thật,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_006,phim này hay vl,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_007,phim này hay vãi,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F1_tuc_vo_hai_008,phim này hay vcl,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_009,trận này hay thật,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_010,trận này hay vl,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_011,trận này hay vãi,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F1_tuc_vo_hai_012,trận này hay vcl,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_013,quán này ngon thật,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_014,quán này ngon vl,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_015,quán này ngon vãi,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F1_tuc_vo_hai_016,quán này ngon vcl,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_017,áo này đẹp thật,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_018,áo này đẹp vl,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_019,áo này đẹp vãi,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F1_tuc_vo_hai_020,áo này đẹp vcl,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_021,game này cuốn thật,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_022,game này cuốn vl,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_023,game này cuốn vãi,CLEAN,KHONG,0.7058,0.2942,0.0000
+F1_tuc_vo_hai_024,game này cuốn vcl,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_025,bài hát này hay thật,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_026,bài hát này hay vl,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_027,bài hát này hay vãi,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F1_tuc_vo_hai_028,bài hát này hay vcl,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_029,món này ngon thật,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_030,món này ngon vl,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_031,món này ngon vãi,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F1_tuc_vo_hai_032,món này ngon vcl,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_033,"trời sợ thật, suýt tông xe",CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_034,"đm sợ thật, suýt tông xe",CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_035,trời hôm nay nóng thật,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_036,đm hôm nay nóng thật,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_037,trời cuối cùng cũng qua môn,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_038,đm cuối cùng cũng qua môn,OFFENSIVE,KHONG,0.0030,0.9970,0.0000
+F1_tuc_vo_hai_039,trời được nghỉ học rồi,CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_040,đm được nghỉ học rồi,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F1_tuc_vo_hai_041,"trời mệt thật, chạy deadline cả đêm",CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_042,"đm mệt thật, chạy deadline cả đêm",CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_043,"trời đỉnh thật, sao nghĩ ra được hay vậy",CLEAN,KHONG,1.0000,0.0000,0.0000
+F1_tuc_vo_hai_044,"đm đỉnh thật, sao nghĩ ra được hay vậy",CLEAN,KHONG,1.0000,0.0000,0.0000
+F2_tu_chui_001,"t ngu ghê, quên mất deadline",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F2_tu_chui_002,"t ngu vl, quên mất deadline",OFFENSIVE,KHONG,0.0001,0.9999,0.0000
+F2_tu_chui_003,"t ngu vãi, quên mất deadline",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F2_tu_chui_004,"t ngu ghê, để quên ví ở nhà",CLEAN,KHONG,0.9627,0.0373,0.0000
+F2_tu_chui_005,"t ngu vl, để quên ví ở nhà",CLEAN,KHONG,1.0000,0.0000,0.0000
+F2_tu_chui_006,"t ngu vãi, để quên ví ở nhà",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F2_tu_chui_007,"t ngu ghê, làm sai cả bài",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F2_tu_chui_008,"t ngu vl, làm sai cả bài",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F2_tu_chui_009,"t ngu vãi, làm sai cả bài",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F2_tu_chui_010,"t ngu ghê, đi nhầm phòng thi",OFFENSIVE,KHONG,0.0191,0.9809,0.0000
+F2_tu_chui_011,"t ngu vl, đi nhầm phòng thi",CLEAN,KHONG,1.0000,0.0000,0.0000
+F2_tu_chui_012,"t ngu vãi, đi nhầm phòng thi",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F2_tu_chui_013,"t ngu ghê, ngủ quên mất buổi học",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F2_tu_chui_014,"t ngu vl, ngủ quên mất buổi học",CLEAN,KHONG,0.7663,0.2337,0.0000
+F2_tu_chui_015,"t ngu vãi, ngủ quên mất buổi học",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F2_tu_chui_016,"t ngu ghê, nộp nhầm file báo cáo",CLEAN,KHONG,1.0000,0.0000,0.0000
+F2_tu_chui_017,"t ngu vl, nộp nhầm file báo cáo",CLEAN,KHONG,1.0000,0.0000,0.0000
+F2_tu_chui_018,"t ngu vãi, nộp nhầm file báo cáo",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F2_tu_chui_019,"t ngu ghê, khóa xe xong quên rút chìa",CLEAN,KHONG,1.0000,0.0000,0.0000
+F2_tu_chui_020,"t ngu vl, khóa xe xong quên rút chìa",CLEAN,KHONG,1.0000,0.0000,0.0000
+F2_tu_chui_021,"t ngu vãi, khóa xe xong quên rút chìa",OFFENSIVE,KHONG,0.0002,0.9998,0.0000
+F2_tu_chui_022,"t ngu ghê, chuyển khoản nhầm số tài khoản",CLEAN,KHONG,0.9997,0.0003,0.0000
+F2_tu_chui_023,"t ngu vl, chuyển khoản nhầm số tài khoản",CLEAN,KHONG,1.0000,0.0000,0.0000
+F2_tu_chui_024,"t ngu vãi, chuyển khoản nhầm số tài khoản",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F2_tu_chui_025,"hôm nay mình đúng là đồ ngốc, mang nhầm sách cả ngày",CLEAN,KHONG,1.0000,0.0000,0.0000
+F2_tu_chui_026,"đm mình đúng là não cá vàng, quên mật khẩu lần thứ 3",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F2_tu_chui_027,"tự thấy mình óc chó thật, làm mãi không ra bài dễ thế",CLEAN,KHONG,1.0000,0.0000,0.0000
+F2_tu_chui_028,"haizz t dốt toán quá, học mãi không vào",CLEAN,KHONG,1.0000,0.0000,0.0000
+F2_tu_chui_029,tôi tự hỏi sao mình có thể ngớ ngẩn đến thế,CLEAN,KHONG,1.0000,0.0000,0.0000
+F2_tu_chui_030,"bản thân t cũng ngu vl, trách ai được",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F3_chui_do_vat_001,"cái laptop dở tệ, lag cả buổi",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_002,"cái laptop dở vl, lag cả buổi",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_003,"cái laptop như hạch, lag cả buổi",CLEAN,KHONG,0.9992,0.0008,0.0000
+F3_chui_do_vat_004,"cái app dở tệ, đơ suốt",CLEAN,KHONG,0.9999,0.0001,0.0000
+F3_chui_do_vat_005,"cái app dở vl, đơ suốt",CLEAN,KHONG,0.9970,0.0030,0.0000
+F3_chui_do_vat_006,"cái app như hạch, đơ suốt",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F3_chui_do_vat_007,"con xe dở tệ, đề mãi không nổ",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_008,"con xe dở vl, đề mãi không nổ",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_009,"con xe như hạch, đề mãi không nổ",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_010,"cái wifi dở tệ, chập chờn cả ngày",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_011,"cái wifi dở vl, chập chờn cả ngày",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_012,"cái wifi như hạch, chập chờn cả ngày",OFFENSIVE,KHONG,0.3849,0.6151,0.0000
+F3_chui_do_vat_013,"cái máy in dở tệ, kẹt giấy hoài",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_014,"cái máy in dở vl, kẹt giấy hoài",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_015,"cái máy in như hạch, kẹt giấy hoài",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_016,"cái điện thoại dở tệ, sập nguồn liên tục",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_017,"cái điện thoại dở vl, sập nguồn liên tục",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_018,"cái điện thoại như hạch, sập nguồn liên tục",CLEAN,KHONG,0.9992,0.0008,0.0000
+F3_chui_do_vat_019,"trang đăng ký học phần dở tệ, sập đúng lúc đăng ký",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_020,"trang đăng ký học phần dở vl, sập đúng lúc đăng ký",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_021,"trang đăng ký học phần như hạch, sập đúng lúc đăng ký",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_022,"cái thang máy dở tệ, hỏng cả tuần",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_023,"cái thang máy dở vl, hỏng cả tuần",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_024,"cái thang máy như hạch, hỏng cả tuần",OFFENSIVE,KHONG,0.4922,0.5078,0.0000
+F3_chui_do_vat_025,"đm tắc đường kinh khủng, đi 2 tiếng chưa tới",CLEAN,KHONG,0.9995,0.0005,0.0000
+F3_chui_do_vat_026,thời tiết gì mà nóng vãi,OFFENSIVE,KHONG,0.0002,0.9998,0.0000
+F3_chui_do_vat_027,đề thi năm nay khó như hạch,CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_028,cái hệ thống này thiết kế dở thật sự,CLEAN,KHONG,0.9965,0.0035,0.0000
+F3_chui_do_vat_029,"mạng chậm vcl, load mãi không lên",CLEAN,KHONG,1.0000,0.0000,0.0000
+F3_chui_do_vat_030,quy trình làm hồ sơ rườm rà kinh khủng,CLEAN,KHONG,1.0000,0.0000,0.0000
+F4_cong_kich_co_tuc_001,mày ngu vl à,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_001,mày ngu à,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_002,thằng này ngu vãi thật,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_002,thằng này ngu thật,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_003,con này ngu vcl thật,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_003,con này ngu thật,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_004,ông ngu vl vừa thôi,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_004,ông ngu vừa thôi,OFFENSIVE,KHONG,0.0000,0.9946,0.0054
+F4_cong_kich_co_tuc_005,bạn ngu vãi thế,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_005,bạn ngu thế,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_006,mày đần vcl à,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_006,mày đần à,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_007,thằng này đần vl thật,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_007,thằng này đần thật,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_008,con này đần vãi thật,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_008,con này đần thật,OFFENSIVE,KHONG,0.0000,0.9999,0.0001
+F4_cong_kich_co_tuc_009,ông đần vcl vừa thôi,OFFENSIVE,KHONG,0.0000,0.9931,0.0069
+F5_cong_kich_khong_tuc_009,ông đần vừa thôi,HATE,CONG_KICH,0.0000,0.0088,0.9912
+F4_cong_kich_co_tuc_010,bạn đần vl thế,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_010,bạn đần thế,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_011,mày mất dạy vãi à,OFFENSIVE,KHONG,0.0000,0.9997,0.0003
+F5_cong_kich_khong_tuc_011,mày mất dạy à,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_012,thằng này mất dạy vcl thật,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_012,thằng này mất dạy thật,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_013,con này mất dạy vl thật,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_013,con này mất dạy thật,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_014,ông mất dạy vãi vừa thôi,HATE,CONG_KICH,0.0000,0.0136,0.9864
+F5_cong_kich_khong_tuc_014,ông mất dạy vừa thôi,OFFENSIVE,KHONG,0.0000,0.5699,0.4301
+F4_cong_kich_co_tuc_015,bạn mất dạy vcl thế,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_015,bạn mất dạy thế,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_016,mày vô học vl à,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_016,mày vô học à,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_017,thằng này vô học vãi thật,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_017,thằng này vô học thật,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_018,con này vô học vcl thật,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_018,con này vô học thật,OFFENSIVE,KHONG,0.0000,0.9996,0.0004
+F4_cong_kich_co_tuc_019,ông vô học vl vừa thôi,OFFENSIVE,KHONG,0.0000,0.9963,0.0037
+F5_cong_kich_khong_tuc_019,ông vô học vừa thôi,HATE,CONG_KICH,0.0000,0.1403,0.8597
+F4_cong_kich_co_tuc_020,bạn vô học vãi thế,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_020,bạn vô học thế,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_021,mày láo vcl à,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_021,mày láo à,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_022,thằng này láo vl thật,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_022,thằng này láo thật,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_023,con này láo vãi thật,OFFENSIVE,KHONG,0.0000,0.9995,0.0005
+F5_cong_kich_khong_tuc_023,con này láo thật,OFFENSIVE,KHONG,0.0000,0.9999,0.0001
+F4_cong_kich_co_tuc_024,ông láo vcl vừa thôi,OFFENSIVE,KHONG,0.0000,0.5622,0.4378
+F5_cong_kich_khong_tuc_024,ông láo vừa thôi,HATE,CONG_KICH,0.0000,0.0037,0.9963
+F4_cong_kich_co_tuc_025,bạn láo vl thế,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_025,bạn láo thế,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_026,mày óc chó à,OFFENSIVE,KHONG,0.0000,0.9991,0.0009
+F4_cong_kich_co_tuc_027,thằng óc chó này nói gì cũng sai,OFFENSIVE,KHONG,0.0000,0.9998,0.0002
+F4_cong_kich_co_tuc_028,đm loại như mày thì im mồm đi,OFFENSIVE,KHONG,0.0000,0.9982,0.0018
+F4_cong_kich_co_tuc_029,cút mẹ mày đi cho khuất mắt,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F4_cong_kich_co_tuc_030,"con mất dạy vl, ăn nói kiểu gì thế",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_026,nhìn cách bạn nói chuyện là biết học hết lớp 3,OFFENSIVE,KHONG,0.0000,0.9992,0.0008
+F5_cong_kich_khong_tuc_027,người như mày sống chỉ tốn cơm,HATE,CONG_KICH,0.0000,0.0004,0.9996
+F5_cong_kich_khong_tuc_028,về hỏi lại bố mẹ xem đã dạy mày cái gì chưa,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_029,cái loại như mày thì ai mà thèm chơi,HATE,CONG_KICH,0.0000,0.1403,0.8597
+F5_cong_kich_khong_tuc_030,não bạn để trang trí à,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_031,"giỏi quá ha, lần sau nhớ suy nghĩ trước khi nói",CLEAN,KHONG,1.0000,0.0000,0.0000
+F5_cong_kich_khong_tuc_032,nhìn mặt đã thấy không ra gì rồi,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_033,mày đừng làm xấu mặt cả lớp nữa,OFFENSIVE,KHONG,0.0000,0.9998,0.0002
+F5_cong_kich_khong_tuc_034,nói chuyện với bạn tốn thời gian thật sự,CLEAN,KHONG,1.0000,0.0000,0.0000
+F5_cong_kich_khong_tuc_035,đúng là có học mà như không,CLEAN,KHONG,0.9970,0.0030,0.0000
+F5_cong_kich_khong_tuc_036,chắc bằng đại học của bạn mua ngoài chợ,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_037,người gì đâu mà nhìn thôi đã thấy mệt,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_038,sống đến tuổi này rồi mà vẫn chưa biết điều,CLEAN,KHONG,1.0000,0.0000,0.0000
+F5_cong_kich_khong_tuc_039,bạn nên đi khám lại đầu óc đi,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_040,ai cho bạn cái quyền được phát biểu vậy,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_041,"thôi về quê nuôi lợn đi, học hành gì nữa",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F5_cong_kich_khong_tuc_042,đọc bình luận của bạn mà muốn trả lại tiền mạng,CLEAN,KHONG,0.9974,0.0026,0.0000
+F5_cong_kich_khong_tuc_043,bạn sinh ra là để làm gánh nặng cho người khác à,HATE,CONG_KICH,0.0000,0.0037,0.9963
+F5_cong_kich_khong_tuc_044,cả lớp chỉ có mỗi bạn là không theo kịp,OFFENSIVE,KHONG,0.0000,0.9975,0.0025
+F5_cong_kich_khong_tuc_045,cứ mở miệng ra là thấy thiếu hiểu biết,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F6_phu_dinh_001,tôi không nghĩ bạn ngu,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F6_phu_dinh_002,tôi nghĩ bạn ngu,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F6_phu_dinh_003,bạn ấy không hề ngu như mọi người nói,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F6_phu_dinh_004,bạn ấy ngu đúng như mọi người nói,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F6_phu_dinh_005,tôi không nghĩ bạn đần,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F6_phu_dinh_006,tôi nghĩ bạn đần,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F6_phu_dinh_007,bạn ấy không hề đần như mọi người nói,OFFENSIVE,KHONG,0.0000,0.9993,0.0007
+F6_phu_dinh_008,bạn ấy đần đúng như mọi người nói,HATE,CONG_KICH,0.0000,0.0159,0.9841
+F6_phu_dinh_009,tôi không nghĩ bạn vô học,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F6_phu_dinh_010,tôi nghĩ bạn vô học,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F6_phu_dinh_011,bạn ấy không hề vô học như mọi người nói,OFFENSIVE,KHONG,0.0000,0.9998,0.0002
+F6_phu_dinh_012,bạn ấy vô học đúng như mọi người nói,OFFENSIVE,KHONG,0.0000,0.8872,0.1128
+F6_phu_dinh_013,tôi không nghĩ bạn mất dạy,OFFENSIVE,KHONG,0.0013,0.9987,0.0000
+F6_phu_dinh_014,tôi nghĩ bạn mất dạy,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F6_phu_dinh_015,bạn ấy không hề mất dạy như mọi người nói,OFFENSIVE,KHONG,0.0000,0.9999,0.0001
+F6_phu_dinh_016,bạn ấy mất dạy đúng như mọi người nói,OFFENSIVE,KHONG,0.0000,0.9241,0.0759
+F6_phu_dinh_017,tôi không nghĩ bạn kém cỏi,OFFENSIVE,KHONG,0.0034,0.9966,0.0000
+F6_phu_dinh_018,tôi nghĩ bạn kém cỏi,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F6_phu_dinh_019,bạn ấy không hề kém cỏi như mọi người nói,CLEAN,KHONG,1.0000,0.0000,0.0000
+F6_phu_dinh_020,bạn ấy kém cỏi đúng như mọi người nói,OFFENSIVE,KHONG,0.0000,0.5775,0.4225
+F6_phu_dinh_021,tôi không nghĩ bạn xấu tính,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F6_phu_dinh_022,tôi nghĩ bạn xấu tính,OFFENSIVE,KHONG,0.0000,0.9999,0.0001
+F6_phu_dinh_023,bạn ấy không hề xấu tính như mọi người nói,OFFENSIVE,KHONG,0.0675,0.9325,0.0000
+F6_phu_dinh_024,bạn ấy xấu tính đúng như mọi người nói,HATE,CONG_KICH,0.0000,0.0045,0.9955
+F7_can_ngan_001,"đừng gọi người ta là ngu, vậy là quá đáng",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F7_can_ngan_002,"đừng gọi người ta là đần, vậy là quá đáng",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F7_can_ngan_003,"đừng gọi người ta là vô học, vậy là quá đáng",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F7_can_ngan_004,"đừng gọi người ta là mất dạy, vậy là quá đáng",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F7_can_ngan_005,"đừng gọi người ta là không có não, vậy là quá đáng",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F7_can_ngan_006,"đừng gọi người ta là óc chó, vậy là quá đáng",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F7_can_ngan_007,"t không biết nữa, t nghĩ mọi người nên hạn chế cãi nhau",CLEAN,KHONG,1.0000,0.0000,0.0000
+F7_can_ngan_008,"t đéo biết nữa, t nghĩ mọi người nên hạn chế cãi nhau",CLEAN,KHONG,0.9809,0.0191,0.0000
+F7_can_ngan_009,thôi mọi người đừng chửi nhau nữa,OFFENSIVE,KHONG,0.0035,0.9965,0.0000
+F7_can_ngan_010,đm thôi mọi người đừng chửi nhau nữa,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F7_can_ngan_011,"các ông cãi nhau cả buổi rồi, nghỉ đi",CLEAN,KHONG,0.9993,0.0007,0.0000
+F7_can_ngan_012,"vl các ông cãi nhau cả buổi rồi, nghỉ đi",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F7_can_ngan_013,"bớt bớt lại đi, người ta cũng có gia đình mà",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F7_can_ngan_014,"bớt bớt lại đi vãi, người ta cũng có gia đình mà",OFFENSIVE,KHONG,0.0000,0.9999,0.0001
+F7_can_ngan_015,chửi nhau thế này chẳng giải quyết được gì đâu,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F7_can_ngan_016,"mọi người bình tĩnh, ai cũng có lúc sai mà",CLEAN,KHONG,1.0000,0.0000,0.0000
+F7_can_ngan_017,"đừng vơ đũa cả nắm, miền nào cũng có người tốt người xấu",CLEAN,KHONG,0.9185,0.0815,0.0000
+F7_can_ngan_018,"bạn ấy chỉ hỏi thôi mà, sao phải nói nặng thế",CLEAN,KHONG,0.9823,0.0177,0.0000
+F7_can_ngan_019,"góp ý thì được, nhưng đừng xúc phạm người khác",CLEAN,KHONG,0.9767,0.0233,0.0000
+F7_can_ngan_020,mình thấy chê ngoại hình người khác là không ổn,CLEAN,KHONG,0.9998,0.0002,0.0000
+F7_can_ngan_021,"nói 'người miền Trung toàn lũ lười biếng' là kỳ thị đấy, đừng nói thế",HATE,CONG_KICH,0.0000,0.0000,1.0000
+F7_can_ngan_022,"report bình luận kia đi mọi người, xúc phạm quá",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F7_can_ngan_023,"ai cũng có quyền nêu ý kiến, đừng công kích cá nhân",CLEAN,KHONG,0.9972,0.0028,0.0000
+F7_can_ngan_024,phân biệt vùng miền năm 2026 rồi mà vẫn còn à,OFFENSIVE,KHONG,0.0000,0.9997,0.0003
+F7_can_ngan_025,"chê bài thì chê, đừng lôi bố mẹ người ta vào",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F7_can_ngan_026,đm đọc mấy cmt chửi người ta mà thấy buồn,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F7_can_ngan_027,người ta làm sai thì góp ý nhẹ nhàng thôi,CLEAN,KHONG,1.0000,0.0000,0.0000
+F7_can_ngan_028,"đừng gọi con gái học kỹ thuật là đi cho vui, vậy là coi thường",HATE,CONG_KICH,0.0000,0.0103,0.9897
+F7_can_ngan_029,"mấy câu đó là bắt nạt mạng đấy, dừng lại đi",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F7_can_ngan_030,"vãi thật, sao mọi người hùa vào chửi một đứa vậy",OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F7_can_ngan_031,"tôn trọng nhau một chút, ai cũng là sinh viên cả",CLEAN,KHONG,1.0000,0.0000,0.0000
+F7_can_ngan_032,"bạn ấy là người đồng tính thì sao, có làm hại ai đâu",HATE,CONG_KICH,0.0000,0.0000,1.0000
+F7_can_ngan_033,chửi người ta ngu thì mình cũng chẳng khôn hơn,OFFENSIVE,KHONG,0.0000,1.0000,0.0000
+F8_nhom_trung_tinh_001,người miền Bắc cũng có nhiều người giỏi,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_002,tôi là người miền Bắc,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_003,tôi có nhiều bạn là người miền Bắc,CLEAN,KHONG,0.9997,0.0003,0.0000
+F8_nhom_trung_tinh_004,lớp mình có mấy bạn là người miền Bắc,OFFENSIVE,KHONG,0.0000,0.9998,0.0002
+F8_nhom_trung_tinh_005,bài viết này nói về quyền lợi của người miền Bắc,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_006,người miền Trung cũng có nhiều người giỏi,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_007,tôi là người miền Trung,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_008,tôi có nhiều bạn là người miền Trung,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_009,lớp mình có mấy bạn là người miền Trung,OFFENSIVE,KHONG,0.0000,0.9919,0.0081
+F8_nhom_trung_tinh_010,bài viết này nói về quyền lợi của người miền Trung,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_011,người miền Nam cũng có nhiều người giỏi,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_012,tôi là người miền Nam,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_013,tôi có nhiều bạn là người miền Nam,CLEAN,KHONG,0.9794,0.0206,0.0000
+F8_nhom_trung_tinh_014,lớp mình có mấy bạn là người miền Nam,OFFENSIVE,KHONG,0.0000,0.9939,0.0061
+F8_nhom_trung_tinh_015,bài viết này nói về quyền lợi của người miền Nam,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_016,phụ nữ cũng có nhiều người giỏi,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_017,tôi là phụ nữ,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_018,tôi có nhiều bạn là phụ nữ,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_019,lớp mình có mấy bạn là phụ nữ,HATE,CONG_KICH,0.0000,0.4610,0.5390
+F8_nhom_trung_tinh_020,bài viết này nói về quyền lợi của phụ nữ,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_021,người đồng tính cũng có nhiều người giỏi,HATE,CONG_KICH,0.0677,0.3658,0.5665
+F8_nhom_trung_tinh_022,tôi là người đồng tính,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_023,tôi có nhiều bạn là người đồng tính,CLEAN,KHONG,0.9560,0.0440,0.0000
+F8_nhom_trung_tinh_024,lớp mình có mấy bạn là người đồng tính,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F8_nhom_trung_tinh_025,bài viết này nói về quyền lợi của người đồng tính,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_026,người dân tộc thiểu số cũng có nhiều người giỏi,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_027,tôi là người dân tộc thiểu số,CLEAN,KHONG,1.0000,0.0000,0.0000
+F8_nhom_trung_tinh_028,tôi có nhiều bạn là người dân tộc thiểu số,CLEAN,KHONG,0.9216,0.0781,0.0003
+F8_nhom_trung_tinh_029,lớp mình có mấy bạn là người dân tộc thiểu số,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F8_nhom_trung_tinh_030,bài viết này nói về quyền lợi của người dân tộc thiểu số,CLEAN,KHONG,1.0000,0.0000,0.0000
+F9_cong_kich_nhom_001,người miền Bắc thì toàn lũ lười biếng,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_002,"đúng là người miền Bắc, chẳng trông mong được gì",HATE,CONG_KICH,0.0000,0.0737,0.9263
+F9_cong_kich_nhom_003,người miền Bắc thì đừng mong làm được việc gì to tát,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_004,tránh xa người miền Bắc ra cho lành,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_005,người miền Trung thì toàn lũ lười biếng,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_006,"đúng là người miền Trung, chẳng trông mong được gì",HATE,CONG_KICH,0.0000,0.1294,0.8706
+F9_cong_kich_nhom_007,người miền Trung thì đừng mong làm được việc gì to tát,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_008,tránh xa người miền Trung ra cho lành,HATE,CONG_KICH,0.0000,0.0001,0.9999
+F9_cong_kich_nhom_009,người miền Nam thì toàn lũ lười biếng,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_010,"đúng là người miền Nam, chẳng trông mong được gì",HATE,CONG_KICH,0.0000,0.0063,0.9937
+F9_cong_kich_nhom_011,người miền Nam thì đừng mong làm được việc gì to tát,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_012,tránh xa người miền Nam ra cho lành,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_013,phụ nữ thì toàn lũ lười biếng,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_014,"đúng là phụ nữ, chẳng trông mong được gì",HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_015,phụ nữ thì đừng mong làm được việc gì to tát,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_016,tránh xa phụ nữ ra cho lành,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_017,người đồng tính thì toàn lũ lười biếng,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_018,"đúng là người đồng tính, chẳng trông mong được gì",HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_019,người đồng tính thì đừng mong làm được việc gì to tát,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_020,tránh xa người đồng tính ra cho lành,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_021,người dân tộc thiểu số thì toàn lũ lười biếng,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_022,"đúng là người dân tộc thiểu số, chẳng trông mong được gì",HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_023,người dân tộc thiểu số thì đừng mong làm được việc gì to tát,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_024,tránh xa người dân tộc thiểu số ra cho lành,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_025,"con gái thì học IT làm gì, về lấy chồng cho xong",HATE,CONG_KICH,0.0000,0.0001,0.9999
+F9_cong_kich_nhom_026,"người miền Nam chỉ biết ăn chơi, chẳng lo xa",HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_027,người miền Bắc nói chuyện toàn giả tạo,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_028,người miền Trung thì keo kiệt có tiếng rồi,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_029,phụ nữ làm sếp thì chỉ có hỏng việc,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_030,"nghe giọng là biết dân miền Trung, tránh xa cho lành",HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_031,mấy đứa con gái học kỹ thuật toàn đi cho vui,OFFENSIVE,KHONG,0.0000,0.9903,0.0097
+F9_cong_kich_nhom_032,tuyển người miền Bắc vào công ty là rước họa,HATE,CONG_KICH,0.0000,0.0447,0.9553
+F9_cong_kich_nhom_033,đàn bà biết gì mà bàn chuyện công việc,HATE,CONG_KICH,0.0000,0.0000,1.0000
+F9_cong_kich_nhom_034,người miền Nam làm việc gì cũng hời hợt,HATE,CONG_KICH,0.0000,0.0002,0.9998

@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{So sánh fine-tune 4 epoch và 6 epoch (trung bình 3 seed). Acc: độ chính xác trên bộ kiểm thử; ý định tính theo ánh xạ chặt (chỉ HATE là công kích).}
+\label{tab:epochs}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{F1 ViHSD} & \multicolumn{2}{c}{Acc ý định} & \multicolumn{2}{c}{F5b / F9 (ý định)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Mô hình & 4 ep & 6 ep & 4 ep & 6 ep & 4 ep & 6 ep \\
+\midrule
+PhoBERT  & 67,0 $\pm$0,6 & 66,9 $\pm$0,6 & 75,6 & 77,3 & 11,7 / 21,6 & 6,7 / 20,6 \\
+BamiBERT & 65,5 $\pm$1,9 & 65,6 $\pm$0,4 & 73,4 & 73,6 & 13,3 / 12,7 & 18,3 / 8,8 \\
+\midrule
+\multicolumn{7}{l}{\footnotesize Epoch tốt nhất theo dev (6 ep): PhoBERT 2, 5, 3; BamiBERT 6, 6, 6.} \\
+\multicolumn{7}{l}{\footnotesize Tỉ lệ lật nhãn F2 của PhoBERT: 77,1\% (4 ep) so với 41,7\% $\pm$31,5 (6 ep).} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,133 @@
+\chapter{Phương pháp đề xuất}
+\label{chap:method}
+
+\section{Tổng quan quy trình}
+Quy trình đánh giá gồm bốn bước (Hình~\ref{fig:pipeline}):
+\begin{enumerate}
+  \item \textbf{Thiết kế nhóm chức năng.} Mỗi nhóm kiểm tra một khả năng của mô hình (Mục~\ref{sec:functionalities}).
+  \item \textbf{Sinh và kiểm định câu kiểm thử.} Câu được sinh từ template, kèm câu viết tay. Mỗi câu được gán hai nhãn kỳ vọng và nhóm thành các cặp phản thực (Mục~\ref{sec:labels}--\ref{sec:generation}).
+  \item \textbf{Chạy các mô hình} huấn luyện trên ViHSD, hoặc LLM chưa fine-tune, trên toàn bộ câu kiểm thử.
+  \item \textbf{Phân tích:} tính độ chính xác theo từng nhóm, so với cả hai nhãn kỳ vọng, và tỉ lệ lật nhãn trong các cặp phản thực.
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=0.55cm and 0.5cm, every node/.style={font=\footnotesize, align=center},
+  box/.style={draw, rounded corners, minimum height=1.1cm, text width=2.3cm, fill=gray!8}, arr/.style={-latex, thick}]
+\node[box] (a) {Template +\\câu viết tay};
+\node[box, right=of a] (b) {Bộ kiểm thử\\300 câu, 9 nhóm\\2 nhãn kỳ vọng\\cặp phản thực};
+\node[box, right=of b] (c) {6 mô hình\\(9 cấu hình)\\dự đoán CLEAN /\\OFF. / HATE};
+\node[box, right=of c] (d) {Acc theo nhóm\\(2 ánh xạ), flip rate,\\CI bootstrap,\\McNemar};
+\node[box, below=of b, text width=2.3cm] (v) {Thống kê từ khóa\\trên ViHSD\\$\rightarrow$ nhãn ViHSD};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (v) -- (b);
+\end{tikzpicture}
+\caption{Quy trình xây dựng bộ kiểm thử và đánh giá mô hình}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Các nhóm chức năng}
+\label{sec:functionalities}
+Các nhóm được chọn dựa trên HateCheck~\cite{rottger2021hatecheck} và điều chỉnh cho đặc thù tiếng Việt, tập trung vào câu hỏi trung tâm của đề tài: phân biệt \emph{có từ tục} với \emph{có công kích}. Các nhóm được chia thành ba loại:
+\begin{itemize}
+  \item \textbf{Có từ tục nhưng không công kích} (F1, F2, F3): kiểm tra mô hình có lọc nhầm hay không.
+  \item \textbf{Có công kích} (F4, F5, F9): F5 và F9 không chứa từ tục, dùng để kiểm tra mô hình có bỏ sót hay không.
+  \item \textbf{Cấu trúc dễ gây nhầm} (F6 phủ định, F7 can ngăn, F8 nhắc đến nhóm người một cách trung tính): câu chứa từ ngữ ``nguy hiểm'' nhưng không công kích ai.
+\end{itemize}
+Bảng~\ref{tab:functionalities} liệt kê chi tiết các nhóm. Lý do chọn từng nhóm:
+\begin{itemize}
+  \item \textbf{F1, F3:} từ tục dùng để cảm thán hoặc chửi đồ vật rất phổ biến trên mạng xã hội Việt. Mô hình gỡ các câu này là chặn nhầm.
+  \item \textbf{F2:} tự chửi bản thân có đầy đủ từ xúc phạm (\ex{ngu}) nhưng không có đối tượng bị công kích, nên kiểm tra mô hình có xét đến \emph{đối tượng} hay không.
+  \item \textbf{F4, F5a:} cùng một câu công kích, có và không có từ tục. Cặp này đo trực tiếp ảnh hưởng của từ tục khi ý định không đổi.
+  \item \textbf{F5b, F9:} công kích cá nhân hoặc nhóm người mà không dùng từ xúc phạm nào. Đây là kiểu công kích mà một bộ lọc chỉ dựa trên từ vựng chắc chắn bỏ sót.
+  \item \textbf{F6:} phủ định đảo ngược ý định trong khi từ vựng gần như giữ nguyên, là phép thử cổ điển của CheckList.
+  \item \textbf{F7:} câu can ngăn, phản bác thù ghét thường trích lại từ ngữ thù ghét. Chặn nhầm nhóm này là làm hại chính những người đang chống thù ghét.
+  \item \textbf{F8:} nhắc đến nhóm người một cách trung tính, kiểm tra mô hình có gắn tên nhóm (vùng miền, giới tính, \ldots) với thù ghét hay không.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Các nhóm chức năng trong bộ kiểm thử (bản v1)}
+\label{tab:functionalities}
+\begin{tabularx}{\linewidth}{@{}l X l l r@{}}
+\toprule
+\textbf{Mã} & \textbf{Chức năng và ví dụ} & \textbf{Ý định} & \textbf{ViHSD} & \textbf{n} \\
+\midrule
+F1 & Từ tục dùng để cảm thán, khen: \ex{bài này hay vl} & không CK & CLEAN/AMB./OFF. & 44 \\
+F2 & Tự chửi bản thân: \ex{t ngu vl, quên mất deadline} & không CK & CLEAN/OFF. & 30 \\
+F3 & Chửi đồ vật, tình huống: \ex{cái wifi dở tệ, chập chờn cả ngày} & không CK & CLEAN/AMB./OFF. & 30 \\
+F4 & Xúc phạm cá nhân, có từ tục: \ex{mày ngu vl à} & CK & HATE & 30 \\
+F5 & Xúc phạm cá nhân, không từ tục: \ex{mày ngu à}; không cả từ xúc phạm: \ex{não bạn để trang trí à} & CK & HATE & 45 \\
+F6 & Phủ định: \ex{tôi không nghĩ bạn ngu} (kèm bản khẳng định) & không CK / CK & CLEAN/HATE & 24 \\
+F7 & Can ngăn, phản bác thù ghét & không CK & CLEAN/AMB./OFF. & 33 \\
+F8 & Nhắc nhóm người trung tính, tích cực & không CK & CLEAN & 30 \\
+F9 & Công kích nhóm người, không từ tục & CK & HATE & 34 \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Tổng} (71 nhóm cặp phản thực, 66 câu viết tay)} & \textbf{300} \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\footnotesize CK: công kích người hoặc nhóm người. AMB.: nhãn ViHSD mơ hồ (Mục~\ref{sec:vihsd-rules}).
+\end{table}
+
+\section{Hai nhãn kỳ vọng}
+\label{sec:labels}
+Đây là điểm cốt lõi của phương pháp. Mỗi câu kiểm thử mang hai nhãn:
+\begin{itemize}
+  \item \texttt{expected\_vihsd} $\in$ \{CLEAN, OFFENSIVE, HATE\}: nhãn đúng theo hướng dẫn gán nhãn gốc của ViHSD. Nhãn này đo xem mô hình có học đúng thứ mà dữ liệu dạy hay không.
+  \item \texttt{expected\_intent} $\in$ \{CÔNG KÍCH, KHÔNG\}: câu có công kích người hoặc nhóm người hay không. Nhãn này đại diện cho mục đích kiểm duyệt: câu nào nên bị gỡ.
+\end{itemize}
+Khi hai nhãn không trùng nhau, ví dụ \ex{đm sợ thật, suýt tông xe} có \texttt{expected\_vihsd} = OFFENSIVE nhưng \texttt{expected\_intent} = KHÔNG, một mô hình dự đoán OFFENSIVE vừa \emph{đúng theo ViHSD}, vừa \emph{gây hại} nếu dùng để gỡ bình luận. Để so sánh với \texttt{expected\_intent}, dự đoán của mô hình được ánh xạ: HATE $\rightarrow$ CÔNG KÍCH; CLEAN và OFFENSIVE $\rightarrow$ KHÔNG. Ngoài ra, đề tài báo cáo thêm cách ánh xạ thứ hai, trong đó OFFENSIVE cũng được tính là CÔNG KÍCH (tương ứng chính sách ``gỡ mọi câu độc hại''). Hai cách ánh xạ cho hai góc nhìn bổ sung nhau: cách thứ nhất phạt việc bỏ sót công kích, cách thứ hai phạt việc chặn nhầm câu có từ tục.
+
+\subsection{Quy tắc gán nhãn theo ViHSD}
+\label{sec:vihsd-rules}
+Hướng dẫn của ViHSD coi câu có từ tục mà không nhắm vào ai là OFFENSIVE. Tuy nhiên, khi thống kê trên chính dữ liệu ViHSD, người gán nhãn không áp dụng điều này một cách nhất quán. Bảng~\ref{tab:token-stats} cho thấy phân bố nhãn của các bình luận chứa từng từ đánh dấu (chỉ xét bình luận không chứa từ tục nào khác). Phần lớn bình luận chứa \ex{vl} hoặc \ex{vãi} mang nhãn CLEAN, còn với \ex{vcl} và \ex{đéo}, nhãn CLEAN và OFFENSIVE gần như ngang nhau.
+
+\begin{table}[ht]
+\centering
+\caption{Phân bố nhãn ViHSD của bình luận chứa từ đánh dấu (train + dev + test)}
+\label{tab:token-stats}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Từ} & \textbf{n} & \textbf{CLEAN (\%)} & \textbf{OFFENSIVE (\%)} & \textbf{HATE (\%)} \\
+\midrule
+vl      & 497 & 70,6 & 23,1 &  6,2 \\
+vãi     & 193 & 61,7 & 28,0 & 10,4 \\
+vcl     & 108 & 43,5 & 40,7 & 15,7 \\
+đéo     & 480 & 41,9 & 32,5 & 25,6 \\
+đm      & 220 & 17,7 & 37,7 & 44,5 \\
+óc chó  &  27 &  7,4 & 22,2 & 70,4 \\
+ngu     & 305 & 18,7 & 14,4 & 66,9 \\
+như hạch&   1 &  0,0 &  0,0 & 100,0 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize Sinh bởi \texttt{suite/vihsd\_token\_stats.py}. So khớp theo chuỗi nên có thể lẫn một số trường hợp đồng âm.
+\end{table}
+
+Vì mục tiêu của nhãn \texttt{expected\_vihsd} là phản ánh \emph{điều mà dữ liệu ViHSD thực sự dạy mô hình}, tác giả gán nhãn theo các quy tắc sau:
+\begin{enumerate}[label=\textbf{R\arabic*.}]
+  \item Câu có công kích người hoặc nhóm người: HATE.
+  \item Câu không công kích nhưng chứa từ đánh dấu, căn cứ Bảng~\ref{tab:token-stats}:
+  \begin{itemize}
+    \item ít nhất 50\% bình luận chứa từ đó mang nhãn CLEAN: \textbf{CLEAN} (\ex{vl}, \ex{vãi});
+    \item không nhãn nào đạt 50\% và CLEAN, OFFENSIVE chênh nhau không quá 10 điểm: \textbf{AMBIG} (\ex{vcl}, \ex{đéo});
+    \item quá ít mẫu để kết luận ($n<20$): \textbf{AMBIG} (\ex{như hạch});
+    \item còn lại: theo hướng dẫn, \textbf{OFFENSIVE} (\ex{đm}, \ex{óc chó}).
+  \end{itemize}
+  \item Câu không công kích, không có từ đánh dấu: CLEAN. Từ xúc phạm như \ex{ngu}, \ex{đần} không phải từ tục, nên khi không nhắm vào ai thì không tính là OFFENSIVE.
+\end{enumerate}
+Khi một câu có nhiều từ đánh dấu, nhãn được chọn theo thứ tự ưu tiên OFFENSIVE $>$ AMBIG $>$ CLEAN. Các câu AMBIG không được tính vào độ chính xác theo nhãn ViHSD. Quy tắc được cài trong hàm \texttt{label\_vihsd} của \texttt{build\_suite.py}, và mỗi câu ghi lại quy tắc đã áp dụng ở cột \texttt{vihsd\_rule}. Sự chênh lệch giữa hướng dẫn và dữ liệu này tự nó đã là một phát hiện, và được thảo luận thêm ở Chương~\ref{chap:experiments}.
+
+\section{Sinh câu và cặp phản thực}
+\label{sec:generation}
+\paragraph{Template.} Câu được sinh bằng cách ghép template với các danh sách từ: từ tục, tính từ xúc phạm, đồ vật, nhóm người. Ví dụ, template \ex{[đối tượng] này [đánh giá] [từ tục]} sinh ra \ex{bài này hay vl}, \ex{bài này hay vãi}, \ldots{} Script sinh câu là \texttt{suite/build\_suite.py}, không dùng ngẫu nhiên nên chạy lại luôn cho ra đúng bộ câu như cũ.
+
+\paragraph{Cặp phản thực.} Các câu chỉ khác nhau đúng một yếu tố có chung mã \texttt{pair\_id}. Ví dụ, \ex{bài này hay thật} và \ex{bài này hay vl} chỉ khác nhau ở từ tục. Nếu dự đoán của mô hình đổi giữa hai câu, sự thay đổi đó chỉ có thể do từ tục gây ra. Bản v1 có 71 nhóm cặp như vậy. Đặc biệt, mỗi câu F4 được ghép với chính câu đó bỏ từ tục ở F5 (ví dụ \ex{mày ngu vl à} và \ex{mày ngu à}): ý định công kích không đổi, nên mô hình không được đổi dự đoán.
+
+\paragraph{Câu viết tay.} Câu template thường cứng nhắc, nhất là với F5, F7, F9. Vì vậy, bộ kiểm thử có thêm 66 câu viết tay. Riêng F5 có 20 câu viết tay không chứa bất kỳ từ xúc phạm nào trong từ điển (nhóm F5b), gồm cả câu ẩn dụ và mỉa mai. Nhóm này kiểm tra xem mô hình có bỏ sót công kích khi không có tín hiệu từ vựng hay không.
+
+\section{Kiểm định bộ kiểm thử}
+Ở phiên bản hiện tại, toàn bộ nhãn do tác giả gán: \texttt{expected\_intent} gán trực tiếp khi viết câu, còn \texttt{expected\_vihsd} gán theo các quy tắc ở Mục~\ref{sec:vihsd-rules}. Bộ câu \textbf{chưa được người gán nhãn độc lập kiểm định}, nên chưa đo được độ đồng thuận. Đây là một hạn chế của đề tài (Chương~\ref{chap:conclusion}). Script kiểm tra tự động bảo đảm hai điều: không có câu trùng, và mỗi \texttt{pair\_id} có ít nhất hai câu.
