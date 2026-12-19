@@ -27,15 +27,18 @@ Qwen + QLoRA & 74,3 {\scriptsize [69,3; 79,0]} & 7,4 {\scriptsize [1,9; 14,8]} &
 \small
 \caption{Kiểm định McNemar (chính xác, hai phía) cho các so sánh chính. $n_A$, $n_B$: số câu chỉ mô hình A (hoặc B) đúng}
 \label{tab:mcnemar}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}llllcccc@{}}
 \toprule
 \textbf{A} & \textbf{B} & \textbf{Ánh xạ} & \textbf{Phạm vi} & \textbf{Acc A} & \textbf{Acc B} & $n_A$ / $n_B$ & $p$ \\
 \midrule
 Qwen (ZS) & Qwen + QLoRA & OFF+HATE & F5b+F9 (54) & 94,4 & 9,3 & 46 / 0 & $<$0,001 \\
+Qwen (ZS+Guide) & Qwen + QLoRA & HATE & F5b+F9 (54) & 66,7 & 7,4 & 33 / 1 & $<$0,001 \\
+Qwen (FS+Guide) & Qwen + QLoRA & HATE & F5b+F9 (54) & 57,4 & 7,4 & 28 / 1 & $<$0,001 \\
 Qwen (ZS) & Qwen + QLoRA & OFF+HATE & Toàn bộ (300) & 84,7 & 69,0 & 77 / 30 & $<$0,001 \\
 PhoBERT & BamiBERT & HATE & Toàn bộ (300) & 75,7 & 73,7 & 23 / 17 & 0,430 \\
 PhoBERT & ViHateT5 & HATE & Toàn bộ (300) & 75,7 & 77,3 & 13 / 18 & 0,473 \\
 TF-IDF + LR & PhoBERT & HATE & Toàn bộ (300) & 70,3 & 75,7 & 28 / 44 & 0,076 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}

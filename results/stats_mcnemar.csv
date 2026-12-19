@@ -1,5 +1,7 @@
 ﻿a,b,mapping,scope,n,acc_a,acc_b,only_a_correct,only_b_correct,p_value
 qwen3_4b_zs_bare,qwen3_4b_qlora,OFF+HATE,F5b+F9,54,94.4,9.3,46,0,2.842170943040401e-14
+qwen3_4b_zs_guide,qwen3_4b_qlora,HATE,F5b+F9,54,66.7,7.4,33,1,4.0745362639427185e-09
+qwen3_4b_fs_guide,qwen3_4b_qlora,HATE,F5b+F9,54,57.4,7.4,28,1,1.1175870895385742e-07
 qwen3_4b_zs_bare,qwen3_4b_qlora,OFF+HATE,Toàn bộ,300,84.7,69.0,77,30,6.2776102965905504e-06
 phobert,bamibert,HATE,Toàn bộ,300,75.7,73.7,23,17,0.42959050784338615
 phobert,vihatet5,HATE,Toàn bộ,300,75.7,77.3,13,18,0.47312965989112854

@@ -14,7 +14,7 @@ Câu hỏi đặt ra là: \textbf{các mô hình HSD tiếng Việt hiện nay h
 Đề tài áp dụng phương pháp \emph{kiểm thử hành vi} (functional testing), theo hướng của CheckList~\cite{ribeiro2020checklist} và HateCheck~\cite{rottger2021hatecheck}, cho bài toán HSD tiếng Việt. Cụ thể, đề tài trả lời bốn câu hỏi nghiên cứu:
 \begin{itemize}
   \item \textbf{RQ1:} Mô hình có macro-F1 cao trên ViHSD có hành vi đúng trên từng nhóm câu kiểm thử hay không?
-  \item \textbf{RQ2:} Mô hình phụ thuộc vào từ tục đến mức nào? Đo bằng tỉ lệ lật nhãn trong các cặp câu phản thực, tức các cặp chỉ khác nhau đúng một từ tục.
+  \item \textbf{RQ2:} Mô hình phụ thuộc vào từ tục đến mức nào? Đo bằng tỉ lệ lật nhãn trong các cặp câu phản thực, tức các cặp chỉ khác nhau ở một từ tục (thêm từ tục, hoặc thay một từ cảm thán trung tính bằng từ tục).
   \item \textbf{RQ3:} Lỗi của mô hình là sai theo định nghĩa nhãn của ViHSD, hay sai theo mục đích kiểm duyệt? Mô hình được tiền huấn luyện chuyên biệt (ViHateT5) hoặc LLM có hiểu ý định tốt hơn không?
   \item \textbf{RQ4:} Hành vi học tắt bắt nguồn từ kiến trúc mô hình hay từ dữ liệu ViHSD? Đo bằng cặp đối chứng trên cùng một backbone: Qwen3-4B trước và sau khi fine-tune (QLoRA) trên ViHSD.
 \end{itemize}
@@ -27,7 +27,7 @@ Câu hỏi đặt ra là: \textbf{các mô hình HSD tiếng Việt hiện nay h
 
 \section{Đóng góp}
 \begin{enumerate}
-  \item Một bộ kiểm thử hành vi nhỏ cho HSD tiếng Việt gồm 300 câu thuộc 9 nhóm chức năng. Mỗi câu mang \textbf{hai nhãn kỳ vọng}: nhãn theo hướng dẫn của ViHSD và nhãn theo ý định công kích. Bộ câu có các cặp phản thực để đo trực tiếp mức độ phụ thuộc vào từ tục. Multilingual HateCheck~\cite{rottger2022mhc} chưa có tiếng Việt. SEAHateCheck~\cite{ng2026seahatecheck} gần đây đã có tiếng Việt nhưng chỉ dùng một nhãn nhị phân (thù ghét/không thù ghét) theo kiểu HateCheck. Bộ kiểm thử của đề tài tách riêng nhãn theo định nghĩa ViHSD và nhãn theo ý định, nên đo được độ lệch giữa hai cách hiểu này.
+  \item Một bộ kiểm thử hành vi nhỏ cho HSD tiếng Việt gồm 300 câu thuộc 9 nhóm chức năng. Mỗi câu mang \textbf{hai nhãn kỳ vọng}: nhãn theo quy ước thực tế của dữ liệu ViHSD và nhãn theo ý định công kích. Bộ câu có các cặp phản thực để đo trực tiếp mức độ phụ thuộc vào từ tục. Multilingual HateCheck~\cite{rottger2022mhc} chưa có tiếng Việt. SEAHateCheck~\cite{ng2026seahatecheck} gần đây đã có tiếng Việt nhưng chỉ dùng một nhãn nhị phân (thù ghét/không thù ghét) theo kiểu HateCheck. Bộ kiểm thử của đề tài tách riêng nhãn theo định nghĩa ViHSD và nhãn theo ý định, nên đo được độ lệch giữa hai cách hiểu này.
   \item \textbf{Một quy trình đo} tách ảnh hưởng của dữ liệu khỏi ảnh hưởng của mô hình: cặp phản thực đo mức phụ thuộc vào từ tục, hai cách ánh xạ nhãn tách lỗi ``theo định nghĩa'' khỏi lỗi ``theo mục đích'', và cặp trước/sau fine-tune trên cùng backbone đo tác động của dữ liệu huấn luyện. Kết quả được báo cáo kèm khoảng tin cậy bootstrap và kiểm định McNemar.
   \item Kết quả đánh giá 6 mô hình cho thấy: các mô hình được huấn luyện cho HSD có macro-F1 ViHSD gần như bằng nhau (64,5--67,0) nhưng hành vi khác hẳn nhau; mọi mô hình học từ ViHSD đều bỏ sót phần lớn câu công kích không có từ đánh dấu; và Qwen3-4B \emph{đánh mất} khả năng nhận ra các câu này sau khi fine-tune trên ViHSD (94,4\% xuống 9,3\% khi tính OFFENSIVE + HATE là công kích, $p<0{,}001$).
   \item Phân tích các trường hợp nhãn ViHSD và mục đích kiểm duyệt không trùng nhau, kèm khuyến nghị cho người triển khai mô hình HSD tiếng Việt.

@@ -1,22 +1,22 @@
 \begin{table}[ht]
 \centering
 \small
-\caption{Tỉ lệ lật nhãn ý định (\%, ánh xạ HATE $\rightarrow$ CÔNG KÍCH) trên các cặp phản thực cùng ý định và tỉ lệ đúng cả cặp F6}
+\caption[Tỉ lệ lật nhãn ý định trên các cặp phản thực]{Tỉ lệ lật nhãn ý định (\%) trên các cặp phản thực cùng ý định và tỉ lệ đúng cả cặp F6. Các cột theo nhóm dùng ánh xạ chặt (chỉ HATE là công kích); cột cuối là tỉ lệ lật trên 91 cặp khi tính cả OFFENSIVE là công kích}
 \label{tab:flip}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lccccccc@{}}
+\begin{tabular}{@{}lcccccccc@{}}
 \toprule
-\textbf{Mô hình} & \textbf{F1} & \textbf{F2} & \textbf{F3} & \textbf{F4$\leftrightarrow$F5a} & \textbf{F7} & \textbf{Tổng (91 cặp)} & \textbf{F6 đúng cả cặp} \\
+\textbf{Mô hình} & \textbf{F1} & \textbf{F2} & \textbf{F3} & \textbf{F4$\leftrightarrow$F5a} & \textbf{F7} & \textbf{Tổng (91 cặp)} & \textbf{F6 đúng cả cặp} & \textbf{Tổng, OFF+HATE} \\
 \midrule
-Từ điển từ tục & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 \\
-TF-IDF + LR & 0{,}0 & 12{,}5 & 0{,}0 & 48{,}0 & 25{,}0 & 16{,}5 & 25{,}0 \\
-PhoBERT-v2 & 0{,}0 $\pm$ 0{,}0 & 77{,}1 $\pm$ 3{,}6 & 0{,}0 $\pm$ 0{,}0 & 5{,}3 $\pm$ 2{,}3 & 0{,}0 $\pm$ 0{,}0 & 15{,}0 $\pm$ 0{,}6 & 25{,}0 $\pm$ 8{,}3 \\
-BamiBERT & 0{,}0 $\pm$ 0{,}0 & 4{,}2 $\pm$ 7{,}2 & 4{,}2 $\pm$ 3{,}6 & 10{,}7 $\pm$ 6{,}1 & 0{,}0 $\pm$ 0{,}0 & 4{,}4 $\pm$ 1{,}1 & 0{,}0 $\pm$ 0{,}0 \\
-ViHateT5 & 0{,}0 & 0{,}0 & 0{,}0 & 8{,}0 & 0{,}0 & 2{,}2 & 8{,}3 \\
-Qwen3-4B (Zero-shot) & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 \\
-Qwen3-4B (ZS + Guide) & 0{,}0 & 0{,}0 & 0{,}0 & 16{,}0 & 0{,}0 & 4{,}4 & 16{,}7 \\
-Qwen3-4B (FS + Guide) & 0{,}0 & 0{,}0 & 0{,}0 & 28{,}0 & 0{,}0 & 7{,}7 & 0{,}0 \\
-Qwen3-4B + QLoRA & 0{,}0 & 0{,}0 & 0{,}0 & 4{,}0 & 0{,}0 & 1{,}1 & 8{,}3 \\
+Từ điển từ tục & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 54{,}9 \\
+TF-IDF + LR & 0{,}0 & 12{,}5 & 0{,}0 & 48{,}0 & 25{,}0 & 16{,}5 & 25{,}0 & 23{,}1 \\
+PhoBERT-v2 & 0{,}0 $\pm$ 0{,}0 & 77{,}1 $\pm$ 3{,}6 & 0{,}0 $\pm$ 0{,}0 & 5{,}3 $\pm$ 2{,}3 & 0{,}0 $\pm$ 0{,}0 & 15{,}0 $\pm$ 0{,}6 & 25{,}0 $\pm$ 8{,}3 & 20{,}9 $\pm$ 0{,}0 \\
+BamiBERT & 0{,}0 $\pm$ 0{,}0 & 4{,}2 $\pm$ 7{,}2 & 4{,}2 $\pm$ 3{,}6 & 10{,}7 $\pm$ 6{,}1 & 0{,}0 $\pm$ 0{,}0 & 4{,}4 $\pm$ 1{,}1 & 0{,}0 $\pm$ 0{,}0 & 20{,}5 $\pm$ 6{,}7 \\
+ViHateT5 & 0{,}0 & 0{,}0 & 0{,}0 & 8{,}0 & 0{,}0 & 2{,}2 & 8{,}3 & 31{,}9 \\
+Qwen3-4B (Zero-shot) & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 0{,}0 & 27{,}5 \\
+Qwen3-4B (ZS + Guide) & 0{,}0 & 0{,}0 & 0{,}0 & 16{,}0 & 0{,}0 & 4{,}4 & 16{,}7 & 20{,}9 \\
+Qwen3-4B (FS + Guide) & 0{,}0 & 0{,}0 & 0{,}0 & 28{,}0 & 0{,}0 & 7{,}7 & 0{,}0 & 15{,}4 \\
+Qwen3-4B + QLoRA & 0{,}0 & 0{,}0 & 0{,}0 & 4{,}0 & 0{,}0 & 1{,}1 & 8{,}3 & 26{,}4 \\
 \bottomrule
 \end{tabular}}
 \end{table}

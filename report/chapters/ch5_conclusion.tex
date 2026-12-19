@@ -7,7 +7,7 @@
   \item \textbf{RQ1:} Không. Các mô hình được huấn luyện cho HSD có macro-F1 ViHSD chỉ cách nhau 2,5 điểm nhưng hành vi trên từng nhóm khác hẳn nhau. Mọi mô hình học từ ViHSD đều bỏ sót phần lớn câu công kích không có từ đánh dấu (F5b, F9 không quá 30\% khi chỉ tính HATE, không quá 35\% khi tính cả OFFENSIVE) và xử lý kém phủ định (F6).
   \item \textbf{RQ2:} Mức phụ thuộc vào từ tục khác nhau giữa các mô hình và có thể theo chiều bất ngờ. TF-IDF lật nhãn ở 48\% cặp F4$\leftrightarrow$F5a. PhoBERT lật nhãn ở 77\% cặp tự chửi (F2; 42\% khi fine-tune 6 epoch, dao động lớn giữa các seed) theo hướng ngược: thêm ``vãi'' khiến câu được gán CLEAN, phản ánh đúng tương quan bề mặt trong dữ liệu ViHSD.
   \item \textbf{RQ3:} Với phần lớn mô hình, lỗi ở F1--F3 chủ yếu là gán OFFENSIVE, tức \emph{đúng theo hướng dẫn gán nhãn gốc của ViHSD} nhưng sai theo mục đích kiểm duyệt. Lưu ý nhận định này so với hướng dẫn gán nhãn gốc; theo nhãn \texttt{expected\_vihsd} của đề tài (vl/vãi là CLEAN), phần lớn các dự đoán OFFENSIVE này vẫn bị tính là sai. PhoBERT là ngoại lệ: trong 29 câu F1--F3 bị nó gán khác CLEAN (seed 42), 15 câu mang nhãn HATE. Trong các mô hình học từ ViHSD, Qwen3-4B + QLoRA (1,1\%) và ViHateT5 (2,2\%) có tỉ lệ lật nhãn thấp nhất, nhưng cả hai vẫn không bắt được công kích ẩn.
-  \item \textbf{RQ4:} Học tắt đến từ dữ liệu. Khi tính OFFENSIVE + HATE là công kích, Qwen3-4B chưa fine-tune nhận ra 94,4\% câu F5b+F9, nhưng sau QLoRA trên ViHSD chỉ còn 9,3\% ($p<0{,}001$), trong khi macro-F1 ViHSD tăng từ 35,5 lên 66,3.
+  \item \textbf{RQ4:} Kết quả ủng hộ giả thuyết rằng học tắt bắt nguồn từ dữ liệu ViHSD và cách fine-tune phân loại trực tiếp trên bộ nhãn này, chứ không từ kiến trúc mô hình. Khi tính OFFENSIVE + HATE là công kích, Qwen3-4B chưa fine-tune nhận ra 94,4\% câu F5b+F9, nhưng sau QLoRA trên ViHSD chỉ còn 9,3\% ($p<0{,}001$), trong khi macro-F1 ViHSD tăng từ 35,5 lên 66,3.
 \end{itemize}
 Thông điệp cho người triển khai: macro-F1 trên ViHSD không đủ để chọn mô hình kiểm duyệt, và fine-tune trên ViHSD có thể làm mất những khả năng mà mô hình nền vốn có.
 
@@ -19,6 +19,10 @@ Thông điệp cho người triển khai: macro-F1 trên ViHSD không đủ đ�
   \item Chỉ xét một số nhóm danh tính và chỉ xét văn bản thuần.
   \item Mỗi nhóm chỉ có 20--45 câu nên khoảng tin cậy 95\% rộng (khoảng tới $\pm$20 điểm cho một nhóm nhỏ như F5b, $\pm$6--13 điểm khi gộp F5b và F9); các so sánh nhỏ giữa encoder không có ý nghĩa thống kê.
   \item F1 ViHSD của ba chế độ prompt Qwen3-4B được chấm trên mẫu phân tầng 2.000 câu; Qwen3-4B + QLoRA chỉ chạy 1 seed.
+  \item Cặp đối chứng Qwen3-4B trước/sau QLoRA thay đổi đồng thời dữ liệu và cách suy luận (sinh nhãn theo prompt so với đầu phân loại khởi tạo ngẫu nhiên trên văn bản thô, cross-entropy không trọng số trên ViHSD lệch về CLEAN). Một lần fine-tune giữ nguyên định dạng prompt sẽ tách được hai yếu tố này.
+  \item Thống kê từ đánh dấu (Bảng~\ref{tab:token-stats}) tính trên cả ba tập train, dev, test. Nếu chỉ dùng tập train, phần lớn quy tắc không đổi, riêng \ex{óc chó} có dưới 20 mẫu và gần như toàn HATE, nên đáng lẽ thuộc AMBIG; điều này ảnh hưởng nhãn \texttt{expected\_vihsd} của 2 câu.
+  \item Khoảng tin cậy bootstrap lấy mẫu lại từng câu như thể độc lập, trong khi nhiều câu chung template hoặc chung cặp, nên khoảng tin cậy thực tế có thể rộng hơn.
+  \item Với mô hình 3 seed, kiểm định dùng nhãn đa số; 3 câu của BamiBERT có 3 seed cho 3 nhãn khác nhau và được lấy theo seed 42.
   \item Kết quả của LLM phụ thuộc phiên bản model và cách đọc nhãn (xác suất token đầu tiên).
 \end{itemize}
 

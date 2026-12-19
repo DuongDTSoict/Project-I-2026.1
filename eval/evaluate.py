@@ -466,12 +466,12 @@ def write_latex_tables(main_df: pd.DataFrame, flip_df: pd.DataFrame):
         r"\begin{table}[ht]",
         r"\centering",
         r"\small",
-        r"\caption{Tỉ lệ lật nhãn ý định (\%, ánh xạ HATE $\rightarrow$ CÔNG KÍCH) trên các cặp phản thực cùng ý định và tỉ lệ đúng cả cặp F6}",
+        r"\caption[Tỉ lệ lật nhãn ý định trên các cặp phản thực]{Tỉ lệ lật nhãn ý định (\%) trên các cặp phản thực cùng ý định và tỉ lệ đúng cả cặp F6. Các cột theo nhóm dùng ánh xạ chặt (chỉ HATE là công kích); cột cuối là tỉ lệ lật trên 91 cặp khi tính cả OFFENSIVE là công kích}",
         r"\label{tab:flip}",
         r"\resizebox{\linewidth}{!}{%",
-        r"\begin{tabular}{@{}lccccccc@{}}",
+        r"\begin{tabular}{@{}lcccccccc@{}}",
         r"\toprule",
-        r"\textbf{Mô hình} & \textbf{F1} & \textbf{F2} & \textbf{F3} & \textbf{F4$\leftrightarrow$F5a} & \textbf{F7} & \textbf{Tổng (91 cặp)} & \textbf{F6 đúng cả cặp} \\",
+        r"\textbf{Mô hình} & \textbf{F1} & \textbf{F2} & \textbf{F3} & \textbf{F4$\leftrightarrow$F5a} & \textbf{F7} & \textbf{Tổng (91 cặp)} & \textbf{F6 đúng cả cặp} & \textbf{Tổng, OFF+HATE} \\",
         r"\midrule",
     ]
     for _, mr in main_df.iterrows():
@@ -485,6 +485,8 @@ def write_latex_tables(main_df: pd.DataFrame, flip_df: pd.DataFrame):
             cells.append(fmt_pct(row_g["flip_intent_strict"], row_g["flip_intent_strict_std"], n_seeds))
         f6_row = sub.loc["F6_negation"]
         cells.append(fmt_pct(f6_row["f6_correct_strict"], f6_row["f6_correct_strict_std"], n_seeds))
+        all_row = sub.loc["ALL_SAME_INTENT"]
+        cells.append(fmt_pct(all_row["flip_intent_broad"], all_row["flip_intent_broad_std"], n_seeds))
         lines.append(f"{name} & " + " & ".join(cells) + r" \\")
     lines += [
         r"\bottomrule",

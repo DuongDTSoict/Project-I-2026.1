@@ -68,6 +68,8 @@ ci = pd.DataFrame(rows)
 ci.to_csv(RES / "stats_ci.csv", index=False, encoding="utf-8-sig")
 
 tests = [("qwen3_4b_zs_bare", "qwen3_4b_qlora", True, "F5b+F9"),
+         ("qwen3_4b_zs_guide", "qwen3_4b_qlora", False, "F5b+F9"),
+         ("qwen3_4b_fs_guide", "qwen3_4b_qlora", False, "F5b+F9"),
          ("qwen3_4b_zs_bare", "qwen3_4b_qlora", True, "Toàn bộ"),
          ("phobert", "bamibert", False, "Toàn bộ"),
          ("phobert", "vihatet5", False, "Toàn bộ"),
@@ -105,14 +107,14 @@ for m in MODELS:
 lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", "",
           r"\begin{table}[ht]", r"\centering", r"\small",
           r"\caption{Kiểm định McNemar (chính xác, hai phía) cho các so sánh chính. $n_A$, $n_B$: số câu chỉ mô hình A (hoặc B) đúng}",
-          r"\label{tab:mcnemar}", r"\begin{tabular}{@{}llllcccc@{}}", r"\toprule",
+          r"\label{tab:mcnemar}", r"\resizebox{\linewidth}{!}{%", r"\begin{tabular}{@{}llllcccc@{}}", r"\toprule",
           r"\textbf{A} & \textbf{B} & \textbf{Ánh xạ} & \textbf{Phạm vi} & \textbf{Acc A} & \textbf{Acc B} & $n_A$ / $n_B$ & $p$ \\",
           r"\midrule"]
 for r in mc.itertuples():
     p = "$<$0,001" if r.p_value < 0.001 else f"{r.p_value:.3f}".replace(".", ",")
     mp = "HATE" if r.mapping == "HATE" else "OFF+HATE"
     lines.append(f"{NAMES[r.a]} & {NAMES[r.b]} & {mp} & {r.scope} ({r.n}) & {f(r.acc_a)} & {f(r.acc_b)} & {r.only_a_correct} / {r.only_b_correct} & {p} \\\\")
-lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+lines += [r"\bottomrule", r"\end{tabular}}", r"\end{table}"]
 TAB.mkdir(parents=True, exist_ok=True)
 (TAB / "tab_stats.tex").write_text("\n".join(lines), encoding="utf-8")
 print(ci[ci.scope == "Toàn bộ"].to_string()); print(ci[ci.scope != "Toàn bộ"].to_string()); print(mc.to_string())
